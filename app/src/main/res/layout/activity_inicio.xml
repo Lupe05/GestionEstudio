@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/titulo_app"
+            android:textColor="@color/azul"
+            android:textSize="27sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="25dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/subtitulo_app"
+            android:textColor="@color/gris"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="30dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/bienvenida"
+            android:textColor="@color/negro"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/descripcion_inicio"
+            android:textColor="@color/gris"
+            android:textSize="15sp"
+            android:layout_marginBottom="25dp"/>
+
+        <Button
+            android:id="@+id/btnAsignaturas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_asignaturas"
+            android:backgroundTint="@color/azul"/>
+
+        <Button
+            android:id="@+id/btnRegistrarTarea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_registrar_tarea"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/verde"/>
+
+        <Button
+            android:id="@+id/btnVerTareas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_ver_tareas"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/azul"/>
+
+        <Button
+            android:id="@+id/btnPomodoro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_pomodoro"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/naranja"/>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">GestionEstudio</string>
+    <string name="titulo_app">GESTIÓN DE ESTUDIO</string>
+    <string name="subtitulo_app">Organiza tu tiempo, alcanza tus metas</string>
+    <string name="bienvenida">¡Bienvenido!</string>
+    <string name="descripcion_inicio">Organiza tus asignaturas y tareas, planifica tus sesiones de estudio y mejora tu productividad con la técnica Pomodoro.</string>
+    <string name="btn_asignaturas">Gestionar asignaturas</string>
+    <string name="btn_registrar_tarea">Registrar tarea</string>
+    <string name="btn_ver_tareas">Ver mis tareas</string>
+    <string name="btn_pomodoro">Temporizador Pomodoro</string>
+</resources>
