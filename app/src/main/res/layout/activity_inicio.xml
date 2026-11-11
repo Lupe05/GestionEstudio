@@ -2,42 +2,44 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fondo">
+    android:background="@color/fondo"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="24dp"
+        android:gravity="center_horizontal">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/titulo_app"
             android:textColor="@color/azul"
-            android:textSize="27sp"
+            android:textSize="30sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginTop="25dp"/>
+            android:layout_marginTop="35dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/subtitulo_app"
             android:textColor="@color/gris"
-            android:textSize="15sp"
+            android:textSize="16sp"
             android:gravity="center"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="30dp"/>
+            android:layout_marginTop="8dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/bienvenida"
             android:textColor="@color/negro"
-            android:textSize="21sp"
+            android:textSize="22sp"
             android:textStyle="bold"
-            android:layout_marginBottom="8dp"/>
+            android:gravity="center"
+            android:layout_marginTop="55dp"/>
 
         <TextView
             android:layout_width="match_parent"
@@ -45,38 +47,53 @@
             android:text="@string/descripcion_inicio"
             android:textColor="@color/gris"
             android:textSize="15sp"
-            android:layout_marginBottom="25dp"/>
+            android:gravity="center"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="35dp"/>
 
         <Button
             android:id="@+id/btnAsignaturas"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_asignaturas"
-            android:backgroundTint="@color/azul"/>
+            android:layout_height="60dp"
+            android:text="Gestionar asignaturas"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/azul"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="16dp"/>
 
         <Button
             android:id="@+id/btnRegistrarTarea"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_registrar_tarea"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="@color/verde"/>
+            android:layout_height="60dp"
+            android:text="Registrar tarea"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/verde"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="16dp"/>
 
         <Button
             android:id="@+id/btnVerTareas"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_ver_tareas"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="@color/azul"/>
+            android:layout_height="60dp"
+            android:text="Ver tareas registradas"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/naranja"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="16dp"/>
 
         <Button
             android:id="@+id/btnPomodoro"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_pomodoro"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="@color/naranja"/>
+            android:layout_height="60dp"
+            android:text="Temporizador Pomodoro"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/azul"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="25dp"/>
 
     </LinearLayout>
 

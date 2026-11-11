@@ -1,39 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
     <application
         android:allowBackup="true"
-        android:theme="@style/Theme.GestionEstudio"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:supportsRtl="true">
+        android:supportsRtl="true"
+        android:theme="@style/Theme.GestionEstudio">
 
-
+        <!-- Pantalla principal -->
         <activity
             android:name=".controller.InicioActivity"
             android:exported="true">
 
-
-
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-
-
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
 
         </activity>
 
+        <!-- Registro de asignaturas -->
         <activity
             android:name=".controller.AsignaturaActivity"
-            android:exported="false"/>
+            android:exported="false" />
+
+        <!-- Registro de tareas -->
         <activity
             android:name=".controller.TareaActivity"
-            android:exported="false"/>
+            android:exported="false" />
 
+        <!-- Lista de tareas -->
+        <activity
+            android:name=".controller.ListaTareasActivity"
+            android:exported="false" />
+
+        <!-- Detalle de tarea -->
+        <activity
+            android:name=".controller.DetalleTareaActivity"
+            android:exported="false" />
 
     </application>
-
-
 
 </manifest>

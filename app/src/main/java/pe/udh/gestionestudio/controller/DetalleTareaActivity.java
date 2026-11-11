@@ -10,20 +10,19 @@ import pe.udh.gestionestudio.R;
 
 public class DetalleTareaActivity extends AppCompatActivity {
 
-    TextView tvDetalleTitulo;
-    TextView tvDetalleDescripcion;
-    TextView tvDetalleAsignatura;
-    TextView tvDetalleFecha;
-    TextView tvDetallePrioridad;
-    TextView tvDetalleEstado;
+    private TextView tvDetalleTitulo;
+    private TextView tvDetalleDescripcion;
+    private TextView tvDetalleAsignatura;
+    private TextView tvDetalleFecha;
+    private TextView tvDetallePrioridad;
+    private TextView tvDetalleEstado;
 
-    Button btnVolverDetalle;
+    private Button btnVolverDetalle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detalle_tarea);
-
         tvDetalleTitulo = findViewById(R.id.tvDetalleTitulo);
         tvDetalleDescripcion = findViewById(R.id.tvDetalleDescripcion);
         tvDetalleAsignatura = findViewById(R.id.tvDetalleAsignatura);
@@ -33,15 +32,25 @@ public class DetalleTareaActivity extends AppCompatActivity {
 
         btnVolverDetalle = findViewById(R.id.btnVolverDetalle);
 
-        // Recibir los datos enviados mediante Intent
-        tvDetalleTitulo.setText(getIntent().getStringExtra("titulo"));
-        tvDetalleDescripcion.setText(getIntent().getStringExtra("descripcion"));
-        tvDetalleAsignatura.setText(getIntent().getStringExtra("asignatura"));
-        tvDetalleFecha.setText(getIntent().getStringExtra("fecha"));
-        tvDetallePrioridad.setText(getIntent().getStringExtra("prioridad"));
-        tvDetalleEstado.setText(getIntent().getStringExtra("estado"));
+        Bundle datos = getIntent().getExtras();
+
+        if (datos != null) {
+
+            String titulo = datos.getString("titulo", "");
+            String descripcion = datos.getString("descripcion", "");
+            String asignatura = datos.getString("asignatura", "");
+            String fecha = datos.getString("fecha", "");
+            String prioridad = datos.getString("prioridad", "");
+            String estado = datos.getString("estado", "");
+
+            tvDetalleTitulo.setText(titulo);
+            tvDetalleDescripcion.setText(descripcion);
+            tvDetalleAsignatura.setText("Asignatura: " + asignatura);
+            tvDetalleFecha.setText("Fecha límite: " + fecha);
+            tvDetallePrioridad.setText("Prioridad: " + prioridad);
+            tvDetalleEstado.setText("Estado: " + estado);
+        }
 
         btnVolverDetalle.setOnClickListener(v -> finish());
     }
 }
-

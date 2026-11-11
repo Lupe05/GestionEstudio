@@ -4,6 +4,8 @@
     <color name="verde">#238B68</color>
     <color name="naranja">#E68A32</color>
     <color name="fondo">#F4F6FA</color>
-    <color name="gris">#667085</color>
+    <color name="blanco">#FFFFFF</color>
     <color name="negro">#202124</color>
+    <color name="gris">#667085</color>
+
 </resources>

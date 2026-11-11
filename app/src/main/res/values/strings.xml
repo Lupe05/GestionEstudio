@@ -1,11 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">GestionEstudio</string>
-    <string name="titulo_app">GESTIÓN DE ESTUDIO</string>
-    <string name="subtitulo_app">Organiza tu tiempo, alcanza tus metas</string>
+    <string name="titulo_app">GestionEstudio</string>
+    <string name="subtitulo_app">Organiza tu tiempo, mejora tu aprendizaje</string>
     <string name="bienvenida">¡Bienvenido!</string>
-    <string name="descripcion_inicio">Organiza tus asignaturas y tareas, planifica tus sesiones de estudio y mejora tu productividad con la técnica Pomodoro.</string>
+    <string name="descripcion_inicio">Administra tus asignaturas y tareas académicas de manera sencilla.</string>
     <string name="btn_asignaturas">Gestionar asignaturas</string>
     <string name="btn_registrar_tarea">Registrar tarea</string>
-    <string name="btn_ver_tareas">Ver mis tareas</string>
+    <string name="btn_ver_tareas">Ver tareas registradas</string>
     <string name="btn_pomodoro">Temporizador Pomodoro</string>
+    <string name="titulo_asignaturas">REGISTRO DE ASIGNATURAS</string>
+    <string name="nombre_asignatura">Nombre de la asignatura</string>
+    <string name="hint_nombre_asignatura">Ingrese el nombre</string>
+    <string name="descripcion">Descripción</string>
+    <string name="hint_descripcion_asignatura">Describa la asignatura</string>
+    <string name="tipo_asignatura">Tipo de asignatura</string>
+    <string name="fecha_inicio">Fecha de inicio</string>
+    <string name="guardar_asignatura">Guardar asignatura</string>
+    <string name="volver_inicio">Volver al inicio</string>
+
+    <string name="titulo_tareas">REGISTRO DE TAREAS</string>
+    <string name="nombre_tarea">Título de la tarea</string>
+    <string name="hint_titulo_tarea">Ingrese el título</string>
+    <string name="hint_descripcion_tarea">Describa la tarea</string>
+    <string name="asignatura">Asignatura</string>
+    <string name="fecha_limite">Fecha límite</string>
+    <string name="prioridad_tarea">Prioridad de la tarea</string>
+    <string name="prioridad_alta">Alta</string>
+    <string name="prioridad_media">Media</string>
+    <string name="prioridad_baja">Baja</string>
+    <string name="guardar_tarea">Guardar tarea</string>
+    <string name="volver_tarea">Volver al inicio</string>
+    <string name="titulo_lista_tareas">LISTA DE TAREAS</string>
+    <string name="subtitulo_lista_tareas">Consulta tus actividades académicas</string>
+    <string name="volver_lista">Volver al inicio</string>
+    <string name="titulo_detalle">DETALLE DE LA TAREA</string>
+    <string name="detalle_titulo">Título de la tarea</string>
+    <string name="detalle_descripcion">Descripción</string>
+    <string name="volver_detalle">Volver a la lista</string>
+    <string name="error_nombre_asignatura">Ingrese el nombre de la asignatura</string>
+    <string name="error_descripcion">Ingrese una descripción</string>
+    <string name="error_tipo_asignatura">Seleccione un tipo de asignatura</string>
+    <string name="error_titulo_tarea">Ingrese el título de la tarea</string>
+    <string name="error_descripcion_tarea">Ingrese una descripción</string>
+    <string name="error_seleccionar_asignatura">Seleccione una asignatura</string>
+    <string name="error_prioridad">Seleccione una prioridad</string>
+    <string name="mensaje_pomodoro">Módulo Pomodoro</string>
+
+    <string name="seleccionar_tipo">Seleccionar tipo</string>
+    <string name="tipo_proyecto">Proyecto</string>
+    <string name="opcion_asignatura">Asignatura</string>
+    <string name="seleccionar_asignatura">Seleccionar asignatura</string>
+    <string-array name="tipos_asignatura">
+        <item>Seleccionar tipo</item>
+        <item>Matemática</item>
+        <item>Comunicación</item>
+        <item>Ciencias</item>
+        <item>Programación</item>
+        <item>Proyecto</item>
+        <item>Otros</item>
+    </string-array>
+
+    <string name="menu_inicio">Inicio</string>
+    <string name="menu_registrar_tarea">Registrar tarea</string>
+
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="estado_proceso">En proceso</string>
+    <string name="estado_completada">Completada</string>
+
 </resources>

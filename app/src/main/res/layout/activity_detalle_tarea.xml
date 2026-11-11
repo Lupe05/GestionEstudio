@@ -2,7 +2,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fondo">
+    android:background="@color/fondo"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,92 +14,110 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Detalle de tarea"
+            android:text="DETALLE DE LA TAREA"
+            android:textColor="@color/azul"
             android:textSize="25sp"
             android:textStyle="bold"
-            android:textColor="@color/azul"
-            android:layout_marginBottom="24dp"/>
+            android:gravity="center"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="30dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Título:"
+            android:text="Título de la tarea"
+            android:textColor="@color/gris"
+            android:textSize="14sp"
             android:textStyle="bold"/>
 
         <TextView
             android:id="@+id/tvDetalleTitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="18sp"
-            android:layout_marginBottom="16dp"/>
+            android:text="Título"
+            android:textColor="@color/negro"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:padding="12dp"
+            android:background="@android:color/white"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Descripción:"
+            android:text="Descripción"
+            android:textColor="@color/gris"
+            android:textSize="14sp"
             android:textStyle="bold"/>
 
         <TextView
             android:id="@+id/tvDetalleDescripcion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Asignatura:"
-            android:textStyle="bold"/>
+            android:text="Descripción de la tarea"
+            android:textColor="@color/negro"
+            android:textSize="16sp"
+            android:padding="12dp"
+            android:background="@android:color/white"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp"/>
 
         <TextView
             android:id="@+id/tvDetalleAsignatura"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Fecha límite:"
-            android:textStyle="bold"/>
+            android:text="Asignatura:"
+            android:textColor="@color/negro"
+            android:textSize="16sp"
+            android:padding="12dp"
+            android:background="@android:color/white"
+            android:layout_marginBottom="12dp"/>
 
         <TextView
             android:id="@+id/tvDetalleFecha"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Prioridad:"
-            android:textStyle="bold"/>
+            android:text="Fecha límite:"
+            android:textColor="@color/negro"
+            android:textSize="16sp"
+            android:padding="12dp"
+            android:background="@android:color/white"
+            android:layout_marginBottom="12dp"/>
 
         <TextView
             android:id="@+id/tvDetallePrioridad"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Estado:"
-            android:textStyle="bold"/>
+            android:text="Prioridad:"
+            android:textColor="@color/negro"
+            android:textSize="16sp"
+            android:padding="12dp"
+            android:background="@android:color/white"
+            android:layout_marginBottom="12dp"/>
 
         <TextView
             android:id="@+id/tvDetalleEstado"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"/>
+            android:text="Estado:"
+            android:textColor="@color/negro"
+            android:textSize="16sp"
+            android:padding="12dp"
+            android:background="@android:color/white"
+            android:layout_marginBottom="30dp"/>
 
         <Button
             android:id="@+id/btnVolverDetalle"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Volver a la lista"/>
+            android:layout_height="55dp"
+            android:text="Volver a la lista"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:backgroundTint="@color/azul"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="20dp"/>
 
     </LinearLayout>
 
 </ScrollView>
-

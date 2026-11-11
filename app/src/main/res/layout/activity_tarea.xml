@@ -14,71 +14,73 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Registrar tarea"
-            android:textSize="25sp"
-            android:textStyle="bold"
+            android:text="REGISTRO DE TAREAS"
             android:textColor="@color/azul"
-            android:layout_marginBottom="8dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Completa los datos de tu tarea de estudio."
-            android:textSize="15sp"
-            android:textColor="@color/gris"
-            android:layout_marginBottom="24dp"/>
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="25dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Título de la tarea"
+            android:textColor="@color/negro"
             android:textStyle="bold"
-            android:textColor="@color/negro"/>
+            android:textSize="15sp"/>
 
         <EditText
             android:id="@+id/etTituloTarea"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="55dp"
             android:hint="Ingrese el título"
             android:inputType="textCapSentences"
-            android:layout_marginBottom="16dp"/>
+            android:padding="12dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="18dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Descripción"
+            android:textColor="@color/negro"
             android:textStyle="bold"
-            android:textColor="@color/negro"/>
+            android:textSize="15sp"/>
 
         <EditText
             android:id="@+id/etDescripcionTarea"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="100dp"
             android:hint="Describa la tarea"
-            android:inputType="textCapSentences|textMultiLine"
-            android:minLines="2"
             android:gravity="top"
-            android:layout_marginBottom="16dp"/>
+            android:inputType="textMultiLine"
+            android:padding="12dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="18dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Asignatura"
+            android:textColor="@color/negro"
             android:textStyle="bold"
-            android:textColor="@color/negro"/>
+            android:textSize="15sp"/>
 
         <Spinner
             android:id="@+id/spAsignaturaTarea"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"/>
+            android:layout_height="55dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="18dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Fecha límite"
+            android:textColor="@color/negro"
             android:textStyle="bold"
-            android:textColor="@color/negro"/>
+            android:textSize="15sp"/>
 
         <DatePicker
             android:id="@+id/dpFechaLimite"
@@ -86,58 +88,70 @@
             android:layout_height="wrap_content"
             android:datePickerMode="calendar"
             android:calendarViewShown="true"
-            android:spinnersShown="false"
-            android:layout_marginBottom="16dp"/>
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="18dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Prioridad"
+            android:text="Prioridad de la tarea"
+            android:textColor="@color/negro"
             android:textStyle="bold"
-            android:textColor="@color/negro"/>
+            android:textSize="15sp"
+            android:layout_marginBottom="8dp"/>
 
         <RadioGroup
             android:id="@+id/rgPrioridad"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="20dp">
+            android:layout_marginBottom="25dp">
 
             <RadioButton
                 android:id="@+id/rbAlta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Alta"/>
+                android:text="Alta"
+                android:textColor="@color/negro"/>
 
             <RadioButton
                 android:id="@+id/rbMedia"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Media"/>
+                android:text="Media"
+                android:textColor="@color/negro"/>
 
             <RadioButton
                 android:id="@+id/rbBaja"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Baja"/>
+                android:text="Baja"
+                android:textColor="@color/negro"/>
 
         </RadioGroup>
 
         <Button
             android:id="@+id/btnGuardarTarea"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="55dp"
             android:text="Guardar tarea"
-            android:backgroundTint="@color/azul"/>
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:backgroundTint="@color/verde"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="12dp"/>
 
         <Button
             android:id="@+id/btnVolverTarea"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="55dp"
             android:text="Volver al inicio"
-            android:layout_marginTop="8dp"/>
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:backgroundTint="@color/azul"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="20dp"/>
 
     </LinearLayout>
 
 </ScrollView>
-

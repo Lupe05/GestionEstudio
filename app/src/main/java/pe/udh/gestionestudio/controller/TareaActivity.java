@@ -12,50 +12,31 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.Locale;
+
 import pe.udh.gestionestudio.R;
 import pe.udh.gestionestudio.model.Tarea;
 
 public class TareaActivity extends AppCompatActivity {
-
-    EditText etTituloTarea, etDescripcionTarea;
-    Spinner spAsignaturaTarea;
-    DatePicker dpFechaLimite;
-    RadioGroup rgPrioridad;
-
-    Button btnGuardarTarea, btnVolverTarea;
+    private EditText etTituloTarea;
+    private EditText etDescripcionTarea;
+    private Spinner spAsignaturaTarea;
+    private DatePicker dpFechaLimite;
+    private RadioGroup rgPrioridad;
+    private Button btnGuardarTarea;
+    private Button btnVolverTarea;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tarea);
-
-        // Vincular controles
         etTituloTarea = findViewById(R.id.etTituloTarea);
         etDescripcionTarea = findViewById(R.id.etDescripcionTarea);
         spAsignaturaTarea = findViewById(R.id.spAsignaturaTarea);
         dpFechaLimite = findViewById(R.id.dpFechaLimite);
         rgPrioridad = findViewById(R.id.rgPrioridad);
-
         btnGuardarTarea = findViewById(R.id.btnGuardarTarea);
         btnVolverTarea = findViewById(R.id.btnVolverTarea);
-
-        configurarAsignaturas();
-
-        btnGuardarTarea.setOnClickListener(v -> guardarTarea());
-
-        btnVolverTarea.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    TareaActivity.this,
-                    InicioActivity.class
-            );
-
-            startActivity(intent);
-            finish();
-        });
-    }
-
-    private void configurarAsignaturas() {
-
         String[] asignaturas = {
                 "Seleccionar asignatura",
                 "Programación",
@@ -75,31 +56,31 @@ public class TareaActivity extends AppCompatActivity {
         );
 
         spAsignaturaTarea.setAdapter(adapter);
+        btnGuardarTarea.setOnClickListener(v -> guardarTarea());
+        btnVolverTarea.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    TareaActivity.this,
+                    InicioActivity.class
+            );
+            startActivity(intent);
+            finish();
+        });
     }
 
     private void guardarTarea() {
 
-        String titulo = etTituloTarea.getText()
-                .toString().trim();
-
-        String descripcion = etDescripcionTarea.getText()
-                .toString().trim();
-
-        // Validar título
+        String titulo = etTituloTarea.getText().toString().trim();
+        String descripcion = etDescripcionTarea.getText().toString().trim();
         if (titulo.isEmpty()) {
             etTituloTarea.setError("Ingrese el título de la tarea");
             etTituloTarea.requestFocus();
             return;
         }
-
-        // Validar descripción
         if (descripcion.isEmpty()) {
-            etDescripcionTarea.setError("Ingrese la descripción");
+            etDescripcionTarea.setError("Ingrese una descripción");
             etDescripcionTarea.requestFocus();
             return;
         }
-
-        // Validar asignatura
         if (spAsignaturaTarea.getSelectedItemPosition() == 0) {
             Toast.makeText(
                     this,
@@ -109,13 +90,14 @@ public class TareaActivity extends AppCompatActivity {
             return;
         }
 
-        // Validar prioridad
+        String asignatura = spAsignaturaTarea.getSelectedItem().toString();
+
         int prioridadSeleccionada = rgPrioridad.getCheckedRadioButtonId();
 
         if (prioridadSeleccionada == -1) {
             Toast.makeText(
                     this,
-                    "Seleccione la prioridad",
+                    "Seleccione una prioridad",
                     Toast.LENGTH_SHORT
             ).show();
             return;
@@ -131,24 +113,18 @@ public class TareaActivity extends AppCompatActivity {
             prioridad = "Baja";
         }
 
-        // Obtener asignatura
-        String asignatura = spAsignaturaTarea
-                .getSelectedItem().toString();
-
-        // Obtener fecha
         int dia = dpFechaLimite.getDayOfMonth();
         int mes = dpFechaLimite.getMonth() + 1;
         int anio = dpFechaLimite.getYear();
 
         String fecha = String.format(
-                java.util.Locale.getDefault(),
+                Locale.getDefault(),
                 "%02d/%02d/%04d",
                 dia,
                 mes,
                 anio
         );
 
-        // Crear objeto usando el modelo existente
         Tarea tarea = new Tarea(
                 1,
                 titulo,
@@ -164,12 +140,6 @@ public class TareaActivity extends AppCompatActivity {
                 "Tarea registrada: " + tarea.getTitulo(),
                 Toast.LENGTH_LONG
         ).show();
-
-        limpiarFormulario();
-    }
-
-    private void limpiarFormulario() {
-
         etTituloTarea.setText("");
         etDescripcionTarea.setText("");
         spAsignaturaTarea.setSelection(0);
