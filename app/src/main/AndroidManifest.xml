@@ -8,7 +8,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.GestionEstudio">
 
-        <!-- Pantalla principal -->
         <activity
             android:name=".controller.InicioActivity"
             android:exported="true">
@@ -20,24 +19,32 @@
 
         </activity>
 
-        <!-- Registro de asignaturas -->
         <activity
             android:name=".controller.AsignaturaActivity"
             android:exported="false" />
 
-        <!-- Registro de tareas -->
+        <activity
+            android:name=".controller.ListaAsignaturasActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".controller.DetalleAsignaturaActivity"
+            android:exported="false" />
+
         <activity
             android:name=".controller.TareaActivity"
             android:exported="false" />
 
-        <!-- Lista de tareas -->
         <activity
             android:name=".controller.ListaTareasActivity"
             android:exported="false" />
 
-        <!-- Detalle de tarea -->
         <activity
             android:name=".controller.DetalleTareaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".controller.PomodoroActivity"
             android:exported="false" />
 
     </application>

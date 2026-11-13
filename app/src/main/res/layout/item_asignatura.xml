@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@android:color/white"
+    android:padding="16dp"
+    android:layout_marginBottom="10dp"
+    android:elevation="2dp">
+
+    <TextView
+        android:id="@+id/tvNombreAsignatura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nombre de asignatura"
+        android:textSize="19sp"
+        android:textStyle="bold"
+        android:textColor="@color/azul" />
+
+    <TextView
+        android:id="@+id/tvTipoAsignatura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tipo de asignatura"
+        android:textSize="15sp"
+        android:textColor="@color/negro"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        android:id="@+id/tvFechaAsignatura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Fecha:"
+        android:textSize="14sp"
+        android:textColor="@color/verde"
+        android:layout_marginTop="5dp" />
+
+</LinearLayout>

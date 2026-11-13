@@ -15,8 +15,10 @@ import java.util.Locale;
 
 import pe.udh.gestionestudio.R;
 import pe.udh.gestionestudio.model.Asignatura;
+import pe.udh.gestionestudio.model.AsignaturaLista;
 
 public class AsignaturaActivity extends AppCompatActivity {
+
     private EditText etNombreAsignatura;
     private EditText etDescripcion;
     private Spinner spTipoAsignatura;
@@ -38,8 +40,23 @@ public class AsignaturaActivity extends AppCompatActivity {
 
         String[] tipos = {
                 "Seleccionar tipo",
-                "Asignatura",
-                "Proyecto"
+                "Matemática",
+                "Comunicación",
+                "Ciencias",
+                "Física",
+                "Química",
+                "Biología",
+                "Historia",
+                "Geografía",
+                "Inglés",
+                "Programación",
+                "Base de Datos",
+                "Ingeniería de Software",
+                "Redes y Comunicaciones",
+                "Inteligencia Artificial",
+                "Seguridad Informática",
+                "Proyecto",
+                "Otros"
         };
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
@@ -61,6 +78,7 @@ public class AsignaturaActivity extends AppCompatActivity {
                     AsignaturaActivity.this,
                     InicioActivity.class
             );
+
             startActivity(intent);
             finish();
         });
@@ -89,6 +107,7 @@ public class AsignaturaActivity extends AppCompatActivity {
                     "Seleccione un tipo de asignatura",
                     Toast.LENGTH_SHORT
             ).show();
+
             return;
         }
 
@@ -105,13 +124,18 @@ public class AsignaturaActivity extends AppCompatActivity {
                 mes,
                 anio
         );
+
+        // Crear la asignatura
         Asignatura asignatura = new Asignatura(
-                1,
+                AsignaturaLista.generarId(),
                 nombre,
                 descripcion,
                 tipo,
                 fecha
         );
+
+        // Agregar la asignatura a la lista
+        AsignaturaLista.agregar(asignatura);
 
         Toast.makeText(
                 this,
@@ -119,6 +143,7 @@ public class AsignaturaActivity extends AppCompatActivity {
                 Toast.LENGTH_LONG
         ).show();
 
+        // Limpiar los campos
         etNombreAsignatura.setText("");
         etDescripcion.setText("");
         spTipoAsignatura.setSelection(0);

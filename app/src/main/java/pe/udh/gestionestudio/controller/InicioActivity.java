@@ -3,14 +3,15 @@ package pe.udh.gestionestudio.controller;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import pe.udh.gestionestudio.R;
 
 public class InicioActivity extends AppCompatActivity {
+
     private Button btnAsignaturas;
+    private Button btnVerAsignaturas;
     private Button btnRegistrarTarea;
     private Button btnVerTareas;
     private Button btnPomodoro;
@@ -19,7 +20,9 @@ public class InicioActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_inicio);
+
         btnAsignaturas = findViewById(R.id.btnAsignaturas);
+        btnVerAsignaturas = findViewById(R.id.btnVerAsignaturas);
         btnRegistrarTarea = findViewById(R.id.btnRegistrarTarea);
         btnVerTareas = findViewById(R.id.btnVerTareas);
         btnPomodoro = findViewById(R.id.btnPomodoro);
@@ -31,6 +34,15 @@ public class InicioActivity extends AppCompatActivity {
             );
             startActivity(intent);
         });
+
+        btnVerAsignaturas.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    InicioActivity.this,
+                    ListaAsignaturasActivity.class
+            );
+            startActivity(intent);
+        });
+
         btnRegistrarTarea.setOnClickListener(v -> {
             Intent intent = new Intent(
                     InicioActivity.this,
@@ -38,6 +50,7 @@ public class InicioActivity extends AppCompatActivity {
             );
             startActivity(intent);
         });
+
         btnVerTareas.setOnClickListener(v -> {
             Intent intent = new Intent(
                     InicioActivity.this,
@@ -45,12 +58,13 @@ public class InicioActivity extends AppCompatActivity {
             );
             startActivity(intent);
         });
+
         btnPomodoro.setOnClickListener(v -> {
-            Toast.makeText(
+            Intent intent = new Intent(
                     InicioActivity.this,
-                    "Módulo Pomodoro",
-                    Toast.LENGTH_SHORT
-            ).show();
+                    PomodoroActivity.class
+            );
+            startActivity(intent);
         });
     }
 }
