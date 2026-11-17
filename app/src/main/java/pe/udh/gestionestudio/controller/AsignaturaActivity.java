@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.Locale;
 
 import pe.udh.gestionestudio.R;
+import pe.udh.gestionestudio.DatabaseHelper;
 import pe.udh.gestionestudio.model.Asignatura;
 import pe.udh.gestionestudio.model.AsignaturaLista;
 
@@ -26,10 +27,14 @@ public class AsignaturaActivity extends AppCompatActivity {
     private Button btnGuardarAsignatura;
     private Button btnVolverInicio;
 
+    private DatabaseHelper databaseHelper;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_asignatura);
+
+        databaseHelper = new DatabaseHelper(this);
 
         etNombreAsignatura = findViewById(R.id.etNombreAsignatura);
         etDescripcion = findViewById(R.id.etDescripcion);
@@ -90,7 +95,9 @@ public class AsignaturaActivity extends AppCompatActivity {
         String descripcion = etDescripcion.getText().toString().trim();
 
         if (nombre.isEmpty()) {
-            etNombreAsignatura.setError("Ingrese el nombre de la asignatura");
+            etNombreAsignatura.setError(
+                    "Ingrese el nombre de la asignatura"
+            );
             etNombreAsignatura.requestFocus();
             return;
         }
@@ -125,16 +132,33 @@ public class AsignaturaActivity extends AppCompatActivity {
                 anio
         );
 
-        // Crear la asignatura
-        Asignatura asignatura = new Asignatura(
-                AsignaturaLista.generarId(),
+        // Guardar directamente en SQLite
+        long id = databaseHelper.insertarAsignatura(
                 nombre,
                 descripcion,
                 tipo,
                 fecha
         );
 
-        // Agregar la asignatura a la lista
+        if (id == -1) {
+            Toast.makeText(
+                    this,
+                    "Error al guardar la asignatura",
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
+
+        // Crear objeto con el ID generado por SQLite
+        Asignatura asignatura = new Asignatura(
+                (int) id,
+                nombre,
+                descripcion,
+                tipo,
+                fecha
+        );
+
+        // Mantener la lista en memoria temporalmente
         AsignaturaLista.agregar(asignatura);
 
         Toast.makeText(
@@ -143,7 +167,7 @@ public class AsignaturaActivity extends AppCompatActivity {
                 Toast.LENGTH_LONG
         ).show();
 
-        // Limpiar los campos
+        // Limpiar campos
         etNombreAsignatura.setText("");
         etDescripcion.setText("");
         spTipoAsignatura.setSelection(0);
