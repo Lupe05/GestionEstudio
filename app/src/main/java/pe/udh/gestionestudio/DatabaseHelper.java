@@ -6,6 +6,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.content.ContentValues;
 import pe.udh.gestionestudio.model.Asignatura;
+import pe.udh.gestionestudio.model.Tarea;
 import java.util.ArrayList;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
@@ -129,6 +130,59 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         return asignatura;
     }
+    public long insertarTarea(String titulo, String descripcion,
+                              String asignatura, String fechaLimite,
+                              String prioridad, String estado) {
 
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues valores = new ContentValues();
+        valores.put("titulo", titulo);
+        valores.put("descripcion", descripcion);
+        valores.put("asignatura", asignatura);
+        valores.put("fechaLimite", fechaLimite);
+        valores.put("prioridad", prioridad);
+        valores.put("estado", estado);
+
+        long resultado = db.insert("tareas", null, valores);
+
+        db.close();
+
+        return resultado;
+    }
+
+    public ArrayList<Tarea> obtenerTareas() {
+
+        ArrayList<Tarea> lista = new ArrayList<>();
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM tareas",
+                null
+        );
+
+        if (cursor.moveToFirst()) {
+            do {
+                Tarea tarea = new Tarea(
+                        cursor.getInt(cursor.getColumnIndexOrThrow("idTarea")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("titulo")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("descripcion")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("asignatura")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("fechaLimite")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("prioridad")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("estado"))
+                );
+
+                lista.add(tarea);
+
+            } while (cursor.moveToNext());
+        }
+
+        cursor.close();
+        db.close();
+
+        return lista;
+    }
 
 }

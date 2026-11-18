@@ -12,12 +12,15 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.ArrayList;
 import java.util.Locale;
 
+import pe.udh.gestionestudio.DatabaseHelper;
 import pe.udh.gestionestudio.R;
-import pe.udh.gestionestudio.model.Tarea;
+import pe.udh.gestionestudio.model.Asignatura;
 
 public class TareaActivity extends AppCompatActivity {
+
     private EditText etTituloTarea;
     private EditText etDescripcionTarea;
     private Spinner spAsignaturaTarea;
@@ -26,10 +29,15 @@ public class TareaActivity extends AppCompatActivity {
     private Button btnGuardarTarea;
     private Button btnVolverTarea;
 
+    private DatabaseHelper databaseHelper;
+
+    private ArrayList<Asignatura> listaAsignaturas;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tarea);
+
         etTituloTarea = findViewById(R.id.etTituloTarea);
         etDescripcionTarea = findViewById(R.id.etDescripcionTarea);
         spAsignaturaTarea = findViewById(R.id.spAsignaturaTarea);
@@ -37,26 +45,13 @@ public class TareaActivity extends AppCompatActivity {
         rgPrioridad = findViewById(R.id.rgPrioridad);
         btnGuardarTarea = findViewById(R.id.btnGuardarTarea);
         btnVolverTarea = findViewById(R.id.btnVolverTarea);
-        String[] asignaturas = {
-                "Seleccionar asignatura",
-                "Programación",
-                "Matemáticas",
-                "Ingeniería de Software",
-                "Proyecto académico"
-        };
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_spinner_item,
-                asignaturas
-        );
+        databaseHelper = new DatabaseHelper(this);
 
-        adapter.setDropDownViewResource(
-                android.R.layout.simple_spinner_dropdown_item
-        );
+        cargarAsignaturas();
 
-        spAsignaturaTarea.setAdapter(adapter);
         btnGuardarTarea.setOnClickListener(v -> guardarTarea());
+
         btnVolverTarea.setOnClickListener(v -> {
             Intent intent = new Intent(
                     TareaActivity.this,
@@ -67,20 +62,49 @@ public class TareaActivity extends AppCompatActivity {
         });
     }
 
+    private void cargarAsignaturas() {
+
+        listaAsignaturas = databaseHelper.obtenerAsignaturas();
+
+        ArrayList<String> nombres = new ArrayList<>();
+
+        nombres.add("Seleccionar asignatura");
+
+        for (Asignatura asignatura : listaAsignaturas) {
+            nombres.add(asignatura.getNombre());
+        }
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                nombres
+        );
+
+        adapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spAsignaturaTarea.setAdapter(adapter);
+    }
+
     private void guardarTarea() {
 
         String titulo = etTituloTarea.getText().toString().trim();
+
         String descripcion = etDescripcionTarea.getText().toString().trim();
+
         if (titulo.isEmpty()) {
             etTituloTarea.setError("Ingrese el título de la tarea");
             etTituloTarea.requestFocus();
             return;
         }
+
         if (descripcion.isEmpty()) {
             etDescripcionTarea.setError("Ingrese una descripción");
             etDescripcionTarea.requestFocus();
             return;
         }
+
         if (spAsignaturaTarea.getSelectedItemPosition() == 0) {
             Toast.makeText(
                     this,
@@ -125,8 +149,7 @@ public class TareaActivity extends AppCompatActivity {
                 anio
         );
 
-        Tarea tarea = new Tarea(
-                1,
+        long resultado = databaseHelper.insertarTarea(
                 titulo,
                 descripcion,
                 asignatura,
@@ -135,11 +158,21 @@ public class TareaActivity extends AppCompatActivity {
                 "Pendiente"
         );
 
+        if (resultado == -1) {
+            Toast.makeText(
+                    this,
+                    "Error al registrar la tarea",
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
+
         Toast.makeText(
                 this,
-                "Tarea registrada: " + tarea.getTitulo(),
+                "Tarea registrada correctamente",
                 Toast.LENGTH_LONG
         ).show();
+
         etTituloTarea.setText("");
         etDescripcionTarea.setText("");
         spAsignaturaTarea.setSelection(0);
