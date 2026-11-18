@@ -8,8 +8,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import pe.udh.gestionestudio.R;
+import pe.udh.gestionestudio.DatabaseHelper;
 import pe.udh.gestionestudio.model.Asignatura;
-import pe.udh.gestionestudio.model.AsignaturaLista;
 
 public class DetalleAsignaturaActivity extends AppCompatActivity {
 
@@ -19,6 +19,8 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
     private TextView tvDetalleFecha;
 
     private Button btnVolver;
+
+    private DatabaseHelper databaseHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +34,8 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
 
         btnVolver = findViewById(R.id.btnVolver);
 
+        databaseHelper = new DatabaseHelper(this);
+
         btnVolver.setOnClickListener(v -> finish());
 
         int id = getIntent().getIntExtra("idAsignatura", -1);
@@ -41,10 +45,10 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
 
     private void cargarDetalle(int id) {
 
-        Asignatura asignatura = AsignaturaLista.obtenerPorId(id);
+        Asignatura asignatura =
+                databaseHelper.obtenerAsignaturaPorId(id);
 
         if (asignatura == null) {
-
             Toast.makeText(
                     this,
                     "No se encontró la asignatura",
@@ -56,17 +60,8 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
         }
 
         tvDetalleNombre.setText(asignatura.getNombre());
-
-        tvDetalleDescripcion.setText(
-                asignatura.getDescripcion()
-        );
-
-        tvDetalleTipo.setText(
-                asignatura.getTipo()
-        );
-
-        tvDetalleFecha.setText(
-                asignatura.getFechaCreacion()
-        );
+        tvDetalleDescripcion.setText(asignatura.getDescripcion());
+        tvDetalleTipo.setText(asignatura.getTipo());
+        tvDetalleFecha.setText(asignatura.getFechaCreacion());
     }
 }

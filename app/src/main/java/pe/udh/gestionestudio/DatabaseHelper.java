@@ -1,6 +1,7 @@
 package pe.udh.gestionestudio;
 
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.content.ContentValues;
@@ -101,6 +102,32 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.close();
 
         return lista;
+    }
+
+    public Asignatura obtenerAsignaturaPorId(int id) {
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM asignaturas WHERE idAsignatura = ?",
+                new String[]{String.valueOf(id)}
+        );
+
+        Asignatura asignatura = null;
+
+        if (cursor.moveToFirst()) {
+            asignatura = new Asignatura(
+                    cursor.getInt(cursor.getColumnIndexOrThrow("idAsignatura")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("descripcion")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("tipo")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("fechaCreacion"))
+            );
+        }
+
+        cursor.close();
+        db.close();
+
+        return asignatura;
     }
 
 
