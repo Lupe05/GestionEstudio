@@ -1,3 +1,4 @@
+
 package pe.udh.gestionestudio.controller;
 
 import android.content.Intent;
@@ -10,9 +11,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
+
 import pe.udh.gestionestudio.R;
+import pe.udh.gestionestudio.DatabaseHelper;
 import pe.udh.gestionestudio.model.Asignatura;
-import pe.udh.gestionestudio.model.AsignaturaLista;
 import pe.udh.gestionestudio.view.AsignaturaAdapter;
 
 public class ListaAsignaturasActivity extends AppCompatActivity {
@@ -22,11 +25,14 @@ public class ListaAsignaturasActivity extends AppCompatActivity {
     private Button btnVolver;
 
     private AsignaturaAdapter adapter;
+    private DatabaseHelper databaseHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_lista_asignaturas);
+
+        databaseHelper = new DatabaseHelper(this);
 
         rvAsignaturas = findViewById(R.id.rvAsignaturas);
         tvSinAsignaturas = findViewById(R.id.tvSinAsignaturas);
@@ -49,7 +55,10 @@ public class ListaAsignaturasActivity extends AppCompatActivity {
 
     private void cargarAsignaturas() {
 
-        if (AsignaturaLista.obtenerTodas().isEmpty()) {
+        ArrayList<Asignatura> asignaturas =
+                databaseHelper.obtenerAsignaturas();
+
+        if (asignaturas.isEmpty()) {
 
             tvSinAsignaturas.setVisibility(View.VISIBLE);
             rvAsignaturas.setVisibility(View.GONE);
@@ -60,7 +69,7 @@ public class ListaAsignaturasActivity extends AppCompatActivity {
             rvAsignaturas.setVisibility(View.VISIBLE);
 
             adapter = new AsignaturaAdapter(
-                    AsignaturaLista.obtenerTodas(),
+                    asignaturas,
                     asignatura -> abrirDetalle(asignatura)
             );
 
