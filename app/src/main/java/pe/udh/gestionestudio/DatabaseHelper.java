@@ -185,4 +185,118 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return lista;
     }
 
+    public Tarea obtenerTareaPorId(int id) {
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM tareas WHERE idTarea = ?",
+                new String[]{String.valueOf(id)}
+        );
+
+        Tarea tarea = null;
+
+        if (cursor.moveToFirst()) {
+            tarea = new Tarea(
+                    cursor.getInt(cursor.getColumnIndexOrThrow("idTarea")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("titulo")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("descripcion")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("asignatura")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("fechaLimite")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("prioridad")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("estado"))
+            );
+        }
+
+        cursor.close();
+        db.close();
+
+        return tarea;
+    }
+// ===============================
+// ACTUALIZAR Y ELIMINAR ASIGNATURAS
+// ===============================
+
+    public int actualizarAsignatura(int id, String nombre,
+                                    String descripcion, String tipo,
+                                    String fechaCreacion) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues valores = new ContentValues();
+        valores.put("nombre", nombre);
+        valores.put("descripcion", descripcion);
+        valores.put("tipo", tipo);
+        valores.put("fechaCreacion", fechaCreacion);
+
+        int resultado = db.update(
+                "asignaturas",
+                valores,
+                "idAsignatura = ?",
+                new String[]{String.valueOf(id)}
+        );
+
+        db.close();
+        return resultado;
+    }
+
+    public int eliminarAsignatura(int id) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        int resultado = db.delete(
+                "asignaturas",
+                "idAsignatura = ?",
+                new String[]{String.valueOf(id)}
+        );
+
+        db.close();
+        return resultado;
+    }
+
+
+// ===============================
+// ACTUALIZAR Y ELIMINAR TAREAS
+// ===============================
+
+    public int actualizarTarea(int id, String titulo,
+                               String descripcion, String asignatura,
+                               String fechaLimite, String prioridad,
+                               String estado) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues valores = new ContentValues();
+        valores.put("titulo", titulo);
+        valores.put("descripcion", descripcion);
+        valores.put("asignatura", asignatura);
+        valores.put("fechaLimite", fechaLimite);
+        valores.put("prioridad", prioridad);
+        valores.put("estado", estado);
+
+        int resultado = db.update(
+                "tareas",
+                valores,
+                "idTarea = ?",
+                new String[]{String.valueOf(id)}
+        );
+
+        db.close();
+        return resultado;
+    }
+
+    public int eliminarTarea(int id) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        int resultado = db.delete(
+                "tareas",
+                "idTarea = ?",
+                new String[]{String.valueOf(id)}
+        );
+
+        db.close();
+        return resultado;
+    }
+
 }
