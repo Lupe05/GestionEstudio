@@ -93,6 +93,24 @@
             android:layout_marginBottom="25dp" />
 
         <Button
+            android:id="@+id/btnEditarAsignatura"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Editar asignatura"
+            android:backgroundTint="@color/azul"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="10dp" />
+
+        <Button
+            android:id="@+id/btnEliminarAsignatura"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Eliminar asignatura"
+            android:backgroundTint="#C62828"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="10dp" />
+
+        <Button
             android:id="@+id/btnVolver"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
