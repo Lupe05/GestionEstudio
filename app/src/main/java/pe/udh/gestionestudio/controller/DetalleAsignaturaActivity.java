@@ -2,7 +2,6 @@ package pe.udh.gestionestudio.controller;
 
 import android.os.Bundle;
 import android.text.InputType;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -65,6 +64,7 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
                 databaseHelper.obtenerAsignaturaPorId(idAsignatura);
 
         if (asignatura == null) {
+
             Toast.makeText(
                     this,
                     "No se encontró la asignatura",
@@ -87,26 +87,34 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
 
         EditText etNombre = new EditText(this);
         etNombre.setHint("Nombre de la asignatura");
-        etNombre.setInputType(InputType.TYPE_CLASS_TEXT |
-                InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        etNombre.setInputType(
+                InputType.TYPE_CLASS_TEXT |
+                        InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        );
         etNombre.setText(tvDetalleNombre.getText().toString());
 
         EditText etDescripcion = new EditText(this);
         etDescripcion.setHint("Descripción");
-        etDescripcion.setInputType(InputType.TYPE_CLASS_TEXT |
-                InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        etDescripcion.setInputType(
+                InputType.TYPE_CLASS_TEXT |
+                        InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        );
         etDescripcion.setText(tvDetalleDescripcion.getText().toString());
 
         EditText etTipo = new EditText(this);
         etTipo.setHint("Tipo de asignatura");
-        etTipo.setInputType(InputType.TYPE_CLASS_TEXT |
-                InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        etTipo.setInputType(
+                InputType.TYPE_CLASS_TEXT |
+                        InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        );
         etTipo.setText(tvDetalleTipo.getText().toString());
 
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
 
-        int padding = (int) (20 * getResources().getDisplayMetrics().density);
+        int padding = (int) (
+                20 * getResources().getDisplayMetrics().density
+        );
 
         layout.setPadding(padding, 0, padding, 0);
 
@@ -126,9 +134,14 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                     .setOnClickListener(v -> {
 
-                        String nombre = etNombre.getText().toString().trim();
-                        String descripcion = etDescripcion.getText().toString().trim();
-                        String tipo = etTipo.getText().toString().trim();
+                        String nombre =
+                                etNombre.getText().toString().trim();
+
+                        String descripcion =
+                                etDescripcion.getText().toString().trim();
+
+                        String tipo =
+                                etTipo.getText().toString().trim();
 
                         if (nombre.isEmpty()) {
                             etNombre.setError("Ingrese el nombre");
@@ -173,7 +186,9 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
 
         new AlertDialog.Builder(this)
                 .setTitle("Eliminar asignatura")
-                .setMessage("¿Estás seguro de que deseas eliminar esta asignatura?")
+                .setMessage(
+                        "¿Estás seguro de que deseas eliminar esta asignatura?"
+                )
                 .setPositiveButton("Eliminar", (dialog, which) -> {
 
                     int resultado =
@@ -188,6 +203,14 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
                         ).show();
 
                         finish();
+
+                    } else if (resultado == -1) {
+
+                        Toast.makeText(
+                                this,
+                                "No se puede eliminar esta asignatura porque tiene tareas asociadas",
+                                Toast.LENGTH_LONG
+                        ).show();
 
                     } else {
 
