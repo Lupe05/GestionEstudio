@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import pe.udh.gestionestudio.DatabaseHelper;
 import pe.udh.gestionestudio.R;
 import pe.udh.gestionestudio.model.Tarea;
+import pe.udh.gestionestudio.service.ServicioTarea;
 
 public class DetalleTareaActivity extends AppCompatActivity {
 
@@ -29,6 +30,8 @@ public class DetalleTareaActivity extends AppCompatActivity {
     private Button btnVolverDetalle;
 
     private DatabaseHelper databaseHelper;
+    private ServicioTarea servicioTarea;
+
     private int idTarea;
 
     @Override
@@ -48,6 +51,7 @@ public class DetalleTareaActivity extends AppCompatActivity {
         btnVolverDetalle = findViewById(R.id.btnVolverDetalle);
 
         databaseHelper = new DatabaseHelper(this);
+        servicioTarea = new ServicioTarea(databaseHelper);
 
         idTarea = getIntent().getIntExtra("idTarea", -1);
 
@@ -86,7 +90,12 @@ public class DetalleTareaActivity extends AppCompatActivity {
         Tarea tarea = databaseHelper.obtenerTareaPorId(idTarea);
 
         if (tarea == null) {
-            Toast.makeText(this, "No se encontró la tarea", Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    "No se encontró la tarea",
+                    Toast.LENGTH_SHORT
+            ).show();
+
             finish();
             return;
         }
@@ -126,23 +135,7 @@ public class DetalleTareaActivity extends AppCompatActivity {
                 String prioridad = etPrioridad.getText().toString().trim();
                 String estado = etEstado.getText().toString().trim();
 
-                if (titulo.isEmpty()) {
-                    etTitulo.setError("El título es obligatorio");
-                    etTitulo.requestFocus();
-                    return;
-                }
-
-                if (asignatura.isEmpty() || fecha.isEmpty()
-                        || prioridad.isEmpty() || estado.isEmpty()) {
-                    Toast.makeText(
-                            this,
-                            "Completa todos los campos obligatorios",
-                            Toast.LENGTH_SHORT
-                    ).show();
-                    return;
-                }
-
-                int resultado = databaseHelper.actualizarTarea(
+                int resultado = servicioTarea.actualizarTarea(
                         idTarea,
                         titulo,
                         descripcion,
@@ -153,6 +146,7 @@ public class DetalleTareaActivity extends AppCompatActivity {
                 );
 
                 if (resultado > 0) {
+
                     Toast.makeText(
                             this,
                             "Tarea actualizada correctamente",
@@ -161,10 +155,25 @@ public class DetalleTareaActivity extends AppCompatActivity {
 
                     cargarDetalle();
                     dialogo.dismiss();
-                } else {
+
+                } else if (resultado == ServicioTarea.ERROR_TITULO) {
+
+                    etTitulo.setError("El título es obligatorio");
+                    etTitulo.requestFocus();
+
+                } else if (resultado == ServicioTarea.ERROR_ID) {
+
                     Toast.makeText(
                             this,
-                            "No se pudo actualizar la tarea",
+                            "Identificador de tarea no válido",
+                            Toast.LENGTH_SHORT
+                    ).show();
+
+                } else {
+
+                    Toast.makeText(
+                            this,
+                            "Completa los campos obligatorios o verifica los datos",
                             Toast.LENGTH_SHORT
                     ).show();
                 }
@@ -179,6 +188,7 @@ public class DetalleTareaActivity extends AppCompatActivity {
         EditText campo = new EditText(this);
         campo.setHint(pista);
         campo.setText(valor);
+
         campo.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -194,9 +204,10 @@ public class DetalleTareaActivity extends AppCompatActivity {
                 .setMessage("¿Estás seguro de que deseas eliminar esta tarea?")
                 .setPositiveButton("Eliminar", (dialog, which) -> {
 
-                    int resultado = databaseHelper.eliminarTarea(idTarea);
+                    int resultado = servicioTarea.eliminarTarea(idTarea);
 
                     if (resultado > 0) {
+
                         Toast.makeText(
                                 this,
                                 "Tarea eliminada correctamente",
@@ -204,7 +215,9 @@ public class DetalleTareaActivity extends AppCompatActivity {
                         ).show();
 
                         finish();
+
                     } else {
+
                         Toast.makeText(
                                 this,
                                 "No se pudo eliminar la tarea",

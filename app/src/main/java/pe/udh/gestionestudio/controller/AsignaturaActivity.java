@@ -15,8 +15,7 @@ import java.util.Locale;
 
 import pe.udh.gestionestudio.R;
 import pe.udh.gestionestudio.DatabaseHelper;
-import pe.udh.gestionestudio.model.Asignatura;
-import pe.udh.gestionestudio.model.AsignaturaLista;
+import pe.udh.gestionestudio.service.ServicioAsignatura;
 
 public class AsignaturaActivity extends AppCompatActivity {
 
@@ -28,6 +27,7 @@ public class AsignaturaActivity extends AppCompatActivity {
     private Button btnVolverInicio;
 
     private DatabaseHelper databaseHelper;
+    private ServicioAsignatura servicioAsignatura;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +35,7 @@ public class AsignaturaActivity extends AppCompatActivity {
         setContentView(R.layout.activity_asignatura);
 
         databaseHelper = new DatabaseHelper(this);
+        servicioAsignatura = new ServicioAsignatura(databaseHelper);
 
         etNombreAsignatura = findViewById(R.id.etNombreAsignatura);
         etDescripcion = findViewById(R.id.etDescripcion);
@@ -93,31 +94,6 @@ public class AsignaturaActivity extends AppCompatActivity {
 
         String nombre = etNombreAsignatura.getText().toString().trim();
         String descripcion = etDescripcion.getText().toString().trim();
-
-        if (nombre.isEmpty()) {
-            etNombreAsignatura.setError(
-                    "Ingrese el nombre de la asignatura"
-            );
-            etNombreAsignatura.requestFocus();
-            return;
-        }
-
-        if (descripcion.isEmpty()) {
-            etDescripcion.setError("Ingrese una descripción");
-            etDescripcion.requestFocus();
-            return;
-        }
-
-        if (spTipoAsignatura.getSelectedItemPosition() == 0) {
-            Toast.makeText(
-                    this,
-                    "Seleccione un tipo de asignatura",
-                    Toast.LENGTH_SHORT
-            ).show();
-
-            return;
-        }
-
         String tipo = spTipoAsignatura.getSelectedItem().toString();
 
         int dia = dpFechaInicio.getDayOfMonth();
@@ -132,15 +108,46 @@ public class AsignaturaActivity extends AppCompatActivity {
                 anio
         );
 
-        // Guardar directamente en SQLite
-        long id = databaseHelper.insertarAsignatura(
+        long resultado = servicioAsignatura.registrarAsignatura(
                 nombre,
                 descripcion,
                 tipo,
                 fecha
         );
 
-        if (id == -1) {
+        if (resultado == ServicioAsignatura.ERROR_NOMBRE) {
+            etNombreAsignatura.setError(
+                    "Ingrese el nombre de la asignatura"
+            );
+            etNombreAsignatura.requestFocus();
+            return;
+        }
+
+        if (resultado == ServicioAsignatura.ERROR_DESCRIPCION) {
+            etDescripcion.setError("Ingrese una descripción");
+            etDescripcion.requestFocus();
+            return;
+        }
+
+        if (resultado == ServicioAsignatura.ERROR_TIPO) {
+            Toast.makeText(
+                    this,
+                    "Seleccione un tipo de asignatura",
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
+
+        if (resultado == ServicioAsignatura.ERROR_FECHA) {
+            Toast.makeText(
+                    this,
+                    "Ingrese una fecha válida",
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
+
+        if (resultado == -1) {
             Toast.makeText(
                     this,
                     "Error al guardar la asignatura",
@@ -149,25 +156,12 @@ public class AsignaturaActivity extends AppCompatActivity {
             return;
         }
 
-        // Crear objeto con el ID generado por SQLite
-        Asignatura asignatura = new Asignatura(
-                (int) id,
-                nombre,
-                descripcion,
-                tipo,
-                fecha
-        );
-
-        // Mantener la lista en memoria temporalmente
-        AsignaturaLista.agregar(asignatura);
-
         Toast.makeText(
                 this,
-                "Asignatura registrada: " + asignatura.getNombre(),
+                "Asignatura registrada: " + nombre,
                 Toast.LENGTH_LONG
         ).show();
 
-        // Limpiar campos
         etNombreAsignatura.setText("");
         etDescripcion.setText("");
         spTipoAsignatura.setSelection(0);

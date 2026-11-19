@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import pe.udh.gestionestudio.R;
 import pe.udh.gestionestudio.DatabaseHelper;
 import pe.udh.gestionestudio.model.Asignatura;
+import pe.udh.gestionestudio.service.ServicioAsignatura;
 
 public class DetalleAsignaturaActivity extends AppCompatActivity {
 
@@ -27,6 +28,7 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
     private Button btnEliminarAsignatura;
 
     private DatabaseHelper databaseHelper;
+    private ServicioAsignatura servicioAsignatura;
 
     private int idAsignatura;
     private String fechaCreacion;
@@ -46,6 +48,7 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
         btnEliminarAsignatura = findViewById(R.id.btnEliminarAsignatura);
 
         databaseHelper = new DatabaseHelper(this);
+        servicioAsignatura = new ServicioAsignatura(databaseHelper);
 
         idAsignatura = getIntent().getIntExtra("idAsignatura", -1);
 
@@ -149,7 +152,7 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
                             return;
                         }
 
-                        int resultado = databaseHelper.actualizarAsignatura(
+                        int resultado = servicioAsignatura.actualizarAsignatura(
                                 idAsignatura,
                                 nombre,
                                 descripcion,
@@ -167,6 +170,14 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
 
                             cargarDetalle();
                             dialog.dismiss();
+
+                        } else if (resultado == ServicioAsignatura.ERROR_ID) {
+
+                            Toast.makeText(
+                                    this,
+                                    "Identificador de asignatura no válido",
+                                    Toast.LENGTH_SHORT
+                            ).show();
 
                         } else {
 
@@ -192,7 +203,7 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
                 .setPositiveButton("Eliminar", (dialog, which) -> {
 
                     int resultado =
-                            databaseHelper.eliminarAsignatura(idAsignatura);
+                            servicioAsignatura.eliminarAsignatura(idAsignatura);
 
                     if (resultado > 0) {
 

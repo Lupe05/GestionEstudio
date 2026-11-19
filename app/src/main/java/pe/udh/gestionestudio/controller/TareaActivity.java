@@ -18,6 +18,7 @@ import java.util.Locale;
 import pe.udh.gestionestudio.DatabaseHelper;
 import pe.udh.gestionestudio.R;
 import pe.udh.gestionestudio.model.Asignatura;
+import pe.udh.gestionestudio.service.ServicioTarea;
 
 public class TareaActivity extends AppCompatActivity {
 
@@ -30,6 +31,7 @@ public class TareaActivity extends AppCompatActivity {
     private Button btnVolverTarea;
 
     private DatabaseHelper databaseHelper;
+    private ServicioTarea servicioTarea;
 
     private ArrayList<Asignatura> listaAsignaturas;
 
@@ -47,6 +49,7 @@ public class TareaActivity extends AppCompatActivity {
         btnVolverTarea = findViewById(R.id.btnVolverTarea);
 
         databaseHelper = new DatabaseHelper(this);
+        servicioTarea = new ServicioTarea(databaseHelper);
 
         cargarAsignaturas();
 
@@ -57,6 +60,7 @@ public class TareaActivity extends AppCompatActivity {
                     TareaActivity.this,
                     InicioActivity.class
             );
+
             startActivity(intent);
             finish();
         });
@@ -93,47 +97,17 @@ public class TareaActivity extends AppCompatActivity {
 
         String descripcion = etDescripcionTarea.getText().toString().trim();
 
-        if (titulo.isEmpty()) {
-            etTituloTarea.setError("Ingrese el título de la tarea");
-            etTituloTarea.requestFocus();
-            return;
-        }
-
-        if (descripcion.isEmpty()) {
-            etDescripcionTarea.setError("Ingrese una descripción");
-            etDescripcionTarea.requestFocus();
-            return;
-        }
-
-        if (spAsignaturaTarea.getSelectedItemPosition() == 0) {
-            Toast.makeText(
-                    this,
-                    "Seleccione una asignatura",
-                    Toast.LENGTH_SHORT
-            ).show();
-            return;
-        }
-
         String asignatura = spAsignaturaTarea.getSelectedItem().toString();
 
         int prioridadSeleccionada = rgPrioridad.getCheckedRadioButtonId();
 
-        if (prioridadSeleccionada == -1) {
-            Toast.makeText(
-                    this,
-                    "Seleccione una prioridad",
-                    Toast.LENGTH_SHORT
-            ).show();
-            return;
-        }
-
-        String prioridad;
+        String prioridad = null;
 
         if (prioridadSeleccionada == R.id.rbAlta) {
             prioridad = "Alta";
         } else if (prioridadSeleccionada == R.id.rbMedia) {
             prioridad = "Media";
-        } else {
+        } else if (prioridadSeleccionada == R.id.rbBaja) {
             prioridad = "Baja";
         }
 
@@ -149,14 +123,52 @@ public class TareaActivity extends AppCompatActivity {
                 anio
         );
 
-        long resultado = databaseHelper.insertarTarea(
+        long resultado = servicioTarea.registrarTarea(
                 titulo,
                 descripcion,
                 asignatura,
                 fecha,
-                prioridad,
-                "Pendiente"
+                prioridad
         );
+
+        if (resultado == ServicioTarea.ERROR_TITULO) {
+            etTituloTarea.setError("Ingrese el título de la tarea");
+            etTituloTarea.requestFocus();
+            return;
+        }
+
+        if (resultado == ServicioTarea.ERROR_DESCRIPCION) {
+            etDescripcionTarea.setError("Ingrese una descripción");
+            etDescripcionTarea.requestFocus();
+            return;
+        }
+
+        if (resultado == ServicioTarea.ERROR_ASIGNATURA) {
+            Toast.makeText(
+                    this,
+                    "Seleccione una asignatura",
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
+
+        if (resultado == ServicioTarea.ERROR_FECHA) {
+            Toast.makeText(
+                    this,
+                    "Ingrese una fecha válida",
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
+
+        if (resultado == ServicioTarea.ERROR_PRIORIDAD) {
+            Toast.makeText(
+                    this,
+                    "Seleccione una prioridad",
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
 
         if (resultado == -1) {
             Toast.makeText(

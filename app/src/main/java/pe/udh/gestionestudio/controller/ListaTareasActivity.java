@@ -59,12 +59,7 @@ public class ListaTareasActivity extends AppCompatActivity {
                     DetalleTareaActivity.class
             );
 
-            intent.putExtra("titulo", tarea.getTitulo());
-            intent.putExtra("descripcion", tarea.getDescripcion());
-            intent.putExtra("asignatura", tarea.getAsignatura());
-            intent.putExtra("fecha", tarea.getFechaLimite());
-            intent.putExtra("prioridad", tarea.getPrioridad());
-            intent.putExtra("estado", tarea.getEstado());
+            intent.putExtra("idTarea", tarea.getIdTarea());
 
             startActivity(intent);
         });
