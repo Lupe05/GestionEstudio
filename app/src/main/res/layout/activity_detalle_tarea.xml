@@ -108,6 +108,28 @@
             android:layout_marginBottom="30dp"/>
 
         <Button
+            android:id="@+id/btnEditarTarea"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Editar tarea"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:backgroundTint="@color/azul"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
+            android:id="@+id/btnEliminarTarea"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Eliminar tarea"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:backgroundTint="@android:color/holo_red_dark"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
             android:id="@+id/btnVolverDetalle"
             android:layout_width="match_parent"
             android:layout_height="55dp"
