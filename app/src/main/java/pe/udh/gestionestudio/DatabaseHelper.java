@@ -5,8 +5,10 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.content.ContentValues;
+
 import pe.udh.gestionestudio.model.Asignatura;
 import pe.udh.gestionestudio.model.Tarea;
+
 import java.util.ArrayList;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
@@ -49,6 +51,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
+
     public long insertarAsignatura(String nombre, String descripcion,
                                    String tipo, String fechaCreacion) {
 
@@ -67,13 +70,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return resultado;
     }
 
-    public java.util.ArrayList<Asignatura> obtenerAsignaturas() {
 
-        java.util.ArrayList<Asignatura> lista = new java.util.ArrayList<>();
+
+    public ArrayList<Asignatura> obtenerAsignaturas() {
+
+        ArrayList<Asignatura> lista = new ArrayList<>();
 
         SQLiteDatabase db = this.getReadableDatabase();
 
-        android.database.Cursor cursor = db.rawQuery(
+        Cursor cursor = db.rawQuery(
                 "SELECT * FROM asignaturas",
                 null
         );
@@ -106,6 +111,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     public Asignatura obtenerAsignaturaPorId(int id) {
+
         SQLiteDatabase db = this.getReadableDatabase();
 
         Cursor cursor = db.rawQuery(
@@ -130,6 +136,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         return asignatura;
     }
+
+
+
     public long insertarTarea(String titulo, String descripcion,
                               String asignatura, String fechaLimite,
                               String prioridad, String estado) {
@@ -150,6 +159,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         return resultado;
     }
+
+
 
     public ArrayList<Tarea> obtenerTareas() {
 
@@ -213,9 +224,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         return tarea;
     }
-// ===============================
-// ACTUALIZAR Y ELIMINAR ASIGNATURAS
-// ===============================
+
 
     public int actualizarAsignatura(int id, String nombre,
                                     String descripcion, String tipo,
@@ -237,12 +246,45 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         );
 
         db.close();
+
         return resultado;
     }
+
+
 
     public int eliminarAsignatura(int id) {
 
         SQLiteDatabase db = this.getWritableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT nombre FROM asignaturas WHERE idAsignatura = ?",
+                new String[]{String.valueOf(id)}
+        );
+
+        if (!cursor.moveToFirst()) {
+            cursor.close();
+            db.close();
+            return 0;
+        }
+
+        String nombreAsignatura = cursor.getString(0);
+        cursor.close();
+
+        Cursor cursorTareas = db.rawQuery(
+                "SELECT COUNT(*) FROM tareas WHERE asignatura = ?",
+                new String[]{nombreAsignatura}
+        );
+
+        cursorTareas.moveToFirst();
+
+        int cantidadTareas = cursorTareas.getInt(0);
+
+        cursorTareas.close();
+
+        if (cantidadTareas > 0) {
+            db.close();
+            return -1;
+        }
 
         int resultado = db.delete(
                 "asignaturas",
@@ -251,13 +293,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         );
 
         db.close();
+
         return resultado;
     }
 
 
-// ===============================
-// ACTUALIZAR Y ELIMINAR TAREAS
-// ===============================
 
     public int actualizarTarea(int id, String titulo,
                                String descripcion, String asignatura,
@@ -282,8 +322,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         );
 
         db.close();
+
         return resultado;
     }
+
+    // ===============================
+    // ELIMINAR TAREAS
+    // ===============================
 
     public int eliminarTarea(int id) {
 
@@ -296,7 +341,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         );
 
         db.close();
+
         return resultado;
     }
-
 }
