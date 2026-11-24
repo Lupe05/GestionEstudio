@@ -99,7 +99,19 @@
             android:textSize="17sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginBottom="25dp"/>
+            android:layout_marginBottom="20dp"/>
+
+        <Button
+            android:id="@+id/btnHistorial"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Ver historial"
+            android:textSize="17sp"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:backgroundTint="@color/azul"
+            android:layout_marginBottom="20dp"/>
 
     </LinearLayout>
 
