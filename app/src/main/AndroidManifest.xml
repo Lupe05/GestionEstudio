@@ -46,6 +46,9 @@
         <activity
             android:name=".controller.PomodoroActivity"
             android:exported="false" />
+        <activity
+            android:name=".controller.HistorialPomodoroActivity"
+            android:exported="false" />
 
     </application>
 
