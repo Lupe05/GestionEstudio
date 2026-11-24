@@ -1,5 +1,6 @@
 package pe.udh.gestionestudio.controller;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.widget.Button;
@@ -8,8 +9,12 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import pe.udh.gestionestudio.DatabaseHelper;
 import pe.udh.gestionestudio.R;
+import pe.udh.gestionestudio.service.ServicioPomodoro;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Locale;
 
 public class PomodoroActivity extends AppCompatActivity {
@@ -21,8 +26,11 @@ public class PomodoroActivity extends AppCompatActivity {
     private Button btnIniciar;
     private Button btnPausar;
     private Button btnReiniciar;
+    private Button btnHistorial;
 
     private CountDownTimer temporizador;
+
+    private ServicioPomodoro servicioPomodoro;
 
     private static final long TIEMPO_TRABAJO = 25 * 60 * 1000;
     private static final long DESCANSO_CORTO = 5 * 60 * 1000;
@@ -47,14 +55,25 @@ public class PomodoroActivity extends AppCompatActivity {
         btnIniciar = findViewById(R.id.btnIniciar);
         btnPausar = findViewById(R.id.btnPausar);
         btnReiniciar = findViewById(R.id.btnReiniciar);
+        btnHistorial = findViewById(R.id.btnHistorial);
+
+        DatabaseHelper dbHelper = new DatabaseHelper(this);
+        servicioPomodoro = new ServicioPomodoro(dbHelper);
 
         actualizarInterfaz();
 
         btnIniciar.setOnClickListener(v -> iniciarTemporizador());
-
         btnPausar.setOnClickListener(v -> pausarTemporizador());
-
         btnReiniciar.setOnClickListener(v -> reiniciarTemporizador());
+
+        // Abrir el historial de sesiones Pomodoro.
+        btnHistorial.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    PomodoroActivity.this,
+                    HistorialPomodoroActivity.class
+            );
+            startActivity(intent);
+        });
     }
 
     private void iniciarTemporizador() {
@@ -79,10 +98,15 @@ public class PomodoroActivity extends AppCompatActivity {
 
                 if (!enDescanso) {
 
+                    registrarSesion(
+                            25,
+                            "Concentración",
+                            "Completada"
+                    );
+
                     sesionesCompletadas++;
 
                     descansoLargo = sesionesCompletadas % 4 == 0;
-
                     enDescanso = true;
 
                     tiempoRestante = descansoLargo
@@ -99,10 +123,17 @@ public class PomodoroActivity extends AppCompatActivity {
                             Toast.LENGTH_LONG
                     ).show();
 
-                    // El descanso comienza automáticamente.
                     iniciarTemporizador();
 
                 } else {
+
+                    registrarSesion(
+                            descansoLargo ? 15 : 5,
+                            descansoLargo
+                                    ? "Descanso largo"
+                                    : "Descanso corto",
+                            "Completada"
+                    );
 
                     enDescanso = false;
                     descansoLargo = false;
@@ -117,9 +148,33 @@ public class PomodoroActivity extends AppCompatActivity {
                     ).show();
                 }
             }
+
         }.start();
 
         actualizarInterfaz();
+    }
+
+    private void registrarSesion(int duracion, String tipo, String estado) {
+
+        String fecha = new SimpleDateFormat(
+                "yyyy-MM-dd HH:mm:ss",
+                Locale.getDefault()
+        ).format(new Date());
+
+        boolean guardado = servicioPomodoro.registrarSesion(
+                fecha,
+                duracion,
+                tipo,
+                estado
+        );
+
+        if (!guardado) {
+            Toast.makeText(
+                    this,
+                    "No se pudo guardar la sesión.",
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
     }
 
     private void pausarTemporizador() {
