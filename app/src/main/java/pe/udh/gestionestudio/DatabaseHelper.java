@@ -8,13 +8,14 @@ import android.content.ContentValues;
 
 import pe.udh.gestionestudio.model.Asignatura;
 import pe.udh.gestionestudio.model.Tarea;
+import pe.udh.gestionestudio.model.SesionPomodoro;
 
 import java.util.ArrayList;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "GestionEstudio.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -42,15 +43,36 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "estado TEXT)";
 
         db.execSQL(tablaTareas);
+
+        String tablaSesiones = "CREATE TABLE sesiones_pomodoro (" +
+                "idSesion INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "fecha TEXT NOT NULL, " +
+                "duracion INTEGER NOT NULL, " +
+                "tipo TEXT NOT NULL, " +
+                "estado TEXT NOT NULL)";
+
+        db.execSQL(tablaSesiones);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS tareas");
-        db.execSQL("DROP TABLE IF EXISTS asignaturas");
-        onCreate(db);
+
+        if (oldVersion < 2) {
+
+            String tablaSesiones = "CREATE TABLE IF NOT EXISTS sesiones_pomodoro (" +
+                    "idSesion INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "fecha TEXT NOT NULL, " +
+                    "duracion INTEGER NOT NULL, " +
+                    "tipo TEXT NOT NULL, " +
+                    "estado TEXT NOT NULL)";
+
+            db.execSQL(tablaSesiones);
+        }
     }
 
+    // ==============================
+    // CRUD DE ASIGNATURAS
+    // ==============================
 
     public long insertarAsignatura(String nombre, String descripcion,
                                    String tipo, String fechaCreacion) {
@@ -69,8 +91,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         return resultado;
     }
-
-
 
     public ArrayList<Asignatura> obtenerAsignaturas() {
 
@@ -137,7 +157,78 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return asignatura;
     }
 
+    public int actualizarAsignatura(int id, String nombre,
+                                    String descripcion, String tipo,
+                                    String fechaCreacion) {
 
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues valores = new ContentValues();
+        valores.put("nombre", nombre);
+        valores.put("descripcion", descripcion);
+        valores.put("tipo", tipo);
+        valores.put("fechaCreacion", fechaCreacion);
+
+        int resultado = db.update(
+                "asignaturas",
+                valores,
+                "idAsignatura = ?",
+                new String[]{String.valueOf(id)}
+        );
+
+        db.close();
+
+        return resultado;
+    }
+
+    public int eliminarAsignatura(int id) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT nombre FROM asignaturas WHERE idAsignatura = ?",
+                new String[]{String.valueOf(id)}
+        );
+
+        if (!cursor.moveToFirst()) {
+            cursor.close();
+            db.close();
+            return 0;
+        }
+
+        String nombreAsignatura = cursor.getString(0);
+        cursor.close();
+
+        Cursor cursorTareas = db.rawQuery(
+                "SELECT COUNT(*) FROM tareas WHERE asignatura = ?",
+                new String[]{nombreAsignatura}
+        );
+
+        cursorTareas.moveToFirst();
+
+        int cantidadTareas = cursorTareas.getInt(0);
+
+        cursorTareas.close();
+
+        if (cantidadTareas > 0) {
+            db.close();
+            return -1;
+        }
+
+        int resultado = db.delete(
+                "asignaturas",
+                "idAsignatura = ?",
+                new String[]{String.valueOf(id)}
+        );
+
+        db.close();
+
+        return resultado;
+    }
+
+    // ==============================
+    // CRUD DE TAREAS
+    // ==============================
 
     public long insertarTarea(String titulo, String descripcion,
                               String asignatura, String fechaLimite,
@@ -159,8 +250,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         return resultado;
     }
-
-
 
     public ArrayList<Tarea> obtenerTareas() {
 
@@ -225,80 +314,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return tarea;
     }
 
-
-    public int actualizarAsignatura(int id, String nombre,
-                                    String descripcion, String tipo,
-                                    String fechaCreacion) {
-
-        SQLiteDatabase db = this.getWritableDatabase();
-
-        ContentValues valores = new ContentValues();
-        valores.put("nombre", nombre);
-        valores.put("descripcion", descripcion);
-        valores.put("tipo", tipo);
-        valores.put("fechaCreacion", fechaCreacion);
-
-        int resultado = db.update(
-                "asignaturas",
-                valores,
-                "idAsignatura = ?",
-                new String[]{String.valueOf(id)}
-        );
-
-        db.close();
-
-        return resultado;
-    }
-
-
-
-    public int eliminarAsignatura(int id) {
-
-        SQLiteDatabase db = this.getWritableDatabase();
-
-        Cursor cursor = db.rawQuery(
-                "SELECT nombre FROM asignaturas WHERE idAsignatura = ?",
-                new String[]{String.valueOf(id)}
-        );
-
-        if (!cursor.moveToFirst()) {
-            cursor.close();
-            db.close();
-            return 0;
-        }
-
-        String nombreAsignatura = cursor.getString(0);
-        cursor.close();
-
-        Cursor cursorTareas = db.rawQuery(
-                "SELECT COUNT(*) FROM tareas WHERE asignatura = ?",
-                new String[]{nombreAsignatura}
-        );
-
-        cursorTareas.moveToFirst();
-
-        int cantidadTareas = cursorTareas.getInt(0);
-
-        cursorTareas.close();
-
-        if (cantidadTareas > 0) {
-            db.close();
-            return -1;
-        }
-
-        int resultado = db.delete(
-                "asignaturas",
-                "idAsignatura = ?",
-                new String[]{String.valueOf(id)}
-        );
-
-        db.close();
-
-        return resultado;
-    }
-
-
-
     public int actualizarTarea(int id, String titulo,
                                String descripcion, String asignatura,
                                String fechaLimite, String prioridad,
@@ -326,10 +341,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return resultado;
     }
 
-    // ===============================
-    // ELIMINAR TAREAS
-    // ===============================
-
     public int eliminarTarea(int id) {
 
         SQLiteDatabase db = this.getWritableDatabase();
@@ -343,5 +354,63 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.close();
 
         return resultado;
+    }
+
+    // ==============================
+    // HISTORIAL POMODORO
+    // ==============================
+
+    public long insertarSesionPomodoro(String fecha, int duracion,
+                                       String tipo, String estado) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues valores = new ContentValues();
+        valores.put("fecha", fecha);
+        valores.put("duracion", duracion);
+        valores.put("tipo", tipo);
+        valores.put("estado", estado);
+
+        long resultado = db.insert(
+                "sesiones_pomodoro",
+                null,
+                valores
+        );
+
+        db.close();
+
+        return resultado;
+    }
+
+    public ArrayList<SesionPomodoro> obtenerSesionesPomodoro() {
+
+        ArrayList<SesionPomodoro> lista = new ArrayList<>();
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM sesiones_pomodoro ORDER BY idSesion DESC",
+                null
+        );
+
+        if (cursor.moveToFirst()) {
+            do {
+                SesionPomodoro sesion = new SesionPomodoro(
+                        cursor.getInt(cursor.getColumnIndexOrThrow("idSesion")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("fecha")),
+                        cursor.getInt(cursor.getColumnIndexOrThrow("duracion")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("tipo")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("estado"))
+                );
+
+                lista.add(sesion);
+
+            } while (cursor.moveToNext());
+        }
+
+        cursor.close();
+        db.close();
+
+        return lista;
     }
 }
