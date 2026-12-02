@@ -17,6 +17,7 @@ public class InicioActivity extends AppCompatActivity {
     private Button btnVerTareas;
     private Button btnPomodoro;
     private Button btnObjetivos;
+    private Button btnReportes;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,52 +30,40 @@ public class InicioActivity extends AppCompatActivity {
         btnVerTareas = findViewById(R.id.btnVerTareas);
         btnPomodoro = findViewById(R.id.btnPomodoro);
         btnObjetivos = findViewById(R.id.btnObjetivos);
+        btnReportes = findViewById(R.id.btnReportes);
 
         btnAsignaturas.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    InicioActivity.this,
-                    AsignaturaActivity.class
-            );
+            Intent intent = new Intent(InicioActivity.this, AsignaturaActivity.class);
             startActivity(intent);
         });
 
         btnVerAsignaturas.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    InicioActivity.this,
-                    ListaAsignaturasActivity.class
-            );
+            Intent intent = new Intent(InicioActivity.this, ListaAsignaturasActivity.class);
             startActivity(intent);
         });
 
         btnRegistrarTarea.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    InicioActivity.this,
-                    TareaActivity.class
-            );
+            Intent intent = new Intent(InicioActivity.this, TareaActivity.class);
             startActivity(intent);
         });
 
         btnVerTareas.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    InicioActivity.this,
-                    ListaTareasActivity.class
-            );
+            Intent intent = new Intent(InicioActivity.this, ListaTareasActivity.class);
             startActivity(intent);
         });
 
         btnPomodoro.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    InicioActivity.this,
-                    PomodoroActivity.class
-            );
+            Intent intent = new Intent(InicioActivity.this, PomodoroActivity.class);
             startActivity(intent);
         });
 
         btnObjetivos.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    InicioActivity.this,
-                    ObjetivosActivity.class
-            );
+            Intent intent = new Intent(InicioActivity.this, ObjetivosActivity.class);
+            startActivity(intent);
+        });
+
+        btnReportes.setOnClickListener(v -> {
+            Intent intent = new Intent(InicioActivity.this, ReportesActivity.class);
             startActivity(intent);
         });
     }

@@ -4,13 +4,13 @@ import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import pe.udh.gestionestudio.DatabaseHelper;
 import pe.udh.gestionestudio.R;
 import pe.udh.gestionestudio.model.SesionPomodoro;
+import pe.udh.gestionestudio.model.Tarea;
 import pe.udh.gestionestudio.service.ServicioPomodoro;
 
 import java.util.ArrayList;
@@ -18,6 +18,8 @@ import java.util.ArrayList;
 public class HistorialPomodoroActivity extends AppCompatActivity {
 
     private ServicioPomodoro servicioPomodoro;
+    private DatabaseHelper dbHelper;
+
     private ListView lvHistorial;
     private TextView tvTotalSesiones;
 
@@ -29,7 +31,7 @@ public class HistorialPomodoroActivity extends AppCompatActivity {
         lvHistorial = findViewById(R.id.lvHistorialPomodoro);
         tvTotalSesiones = findViewById(R.id.tvTotalSesiones);
 
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
+        dbHelper = new DatabaseHelper(this);
         servicioPomodoro = new ServicioPomodoro(dbHelper);
 
         cargarHistorial();
@@ -45,6 +47,7 @@ public class HistorialPomodoroActivity extends AppCompatActivity {
     }
 
     private void cargarHistorial() {
+
         ArrayList<SesionPomodoro> sesiones =
                 servicioPomodoro.obtenerHistorial();
 
@@ -53,11 +56,33 @@ public class HistorialPomodoroActivity extends AppCompatActivity {
         ArrayList<String> elementos = new ArrayList<>();
 
         for (SesionPomodoro sesion : sesiones) {
+
+            String tareaTexto = "Sin tarea asociada";
+            String asignaturaTexto = "Sin asignatura";
+
+            int idTarea = sesion.getIdTarea();
+
+            if (idTarea > 0) {
+
+                Tarea tarea = dbHelper.obtenerTareaPorId(idTarea);
+
+                if (tarea != null) {
+                    tareaTexto = tarea.getTitulo();
+
+                    if (tarea.getAsignatura() != null
+                            && !tarea.getAsignatura().trim().isEmpty()) {
+                        asignaturaTexto = tarea.getAsignatura();
+                    }
+                }
+            }
+
             String registro =
                     "Tipo: " + sesion.getTipo() + "\n" +
                             "Fecha: " + sesion.getFecha() + "\n" +
                             "Duración: " + sesion.getDuracion() + " minutos\n" +
-                            "Estado: " + sesion.getEstado();
+                            "Estado: " + sesion.getEstado() + "\n" +
+                            "Tarea: " + tareaTexto + "\n" +
+                            "Asignatura: " + asignaturaTexto;
 
             elementos.add(registro);
         }
@@ -73,5 +98,14 @@ public class HistorialPomodoroActivity extends AppCompatActivity {
         );
 
         lvHistorial.setAdapter(adaptador);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        if (dbHelper != null) {
+            dbHelper.close();
+        }
     }
 }

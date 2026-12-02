@@ -52,6 +52,9 @@
         <activity
             android:name=".view.ObjetivosActivity"
             android:exported="false" />
+        <activity
+            android:name=".controller.ReportesActivity"
+            android:exported="false" />
 
     </application>
 

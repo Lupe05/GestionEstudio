@@ -117,6 +117,18 @@
             android:textColor="@android:color/white"
             android:layout_marginBottom="25dp"/>
 
+        <Button
+            android:id="@+id/btnReportes"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Reportes semanales"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/azul"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="25dp"/>
+
+
     </LinearLayout>
 
 </ScrollView>

@@ -7,14 +7,24 @@ public class SesionPomodoro {
     private int duracion;
     private String tipo;
     private String estado;
+    private int idTarea;
 
+    // Constructor anterior para mantener compatibilidad.
     public SesionPomodoro(int idSesion, String fecha,
                           int duracion, String tipo, String estado) {
+        this(idSesion, fecha, duracion, tipo, estado, -1);
+    }
+
+    // Constructor nuevo con tarea asociada.
+    public SesionPomodoro(int idSesion, String fecha,
+                          int duracion, String tipo, String estado,
+                          int idTarea) {
         this.idSesion = idSesion;
         this.fecha = fecha;
         this.duracion = duracion;
         this.tipo = tipo;
         this.estado = estado;
+        this.idTarea = idTarea;
     }
 
     public int getIdSesion() {
@@ -37,7 +47,15 @@ public class SesionPomodoro {
         return estado;
     }
 
+    public int getIdTarea() {
+        return idTarea;
+    }
+
     public void setIdSesion(int idSesion) {
         this.idSesion = idSesion;
+    }
+
+    public void setIdTarea(int idTarea) {
+        this.idTarea = idTarea;
     }
 }

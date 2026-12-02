@@ -16,7 +16,7 @@ import java.util.ArrayList;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "GestionEstudio.db";
-    private static final int DATABASE_VERSION = 4;
+    private static final int DATABASE_VERSION = 5;
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -45,16 +45,26 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         db.execSQL(tablaTareas);
 
-        String tablaSesiones = "CREATE TABLE sesiones_pomodoro (" +
+        crearTablaSesiones(db);
+        crearTablaObjetivos(db);
+    }
+
+    // ==============================
+    // CREACIÓN DE TABLAS
+    // ==============================
+
+    private void crearTablaSesiones(SQLiteDatabase db) {
+
+        String tablaSesiones = "CREATE TABLE IF NOT EXISTS sesiones_pomodoro (" +
                 "idSesion INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "fecha TEXT NOT NULL, " +
                 "duracion INTEGER NOT NULL, " +
                 "tipo TEXT NOT NULL, " +
-                "estado TEXT NOT NULL)";
+                "estado TEXT NOT NULL, " +
+                "idTarea INTEGER, " +
+                "FOREIGN KEY(idTarea) REFERENCES tareas(idTarea))";
 
         db.execSQL(tablaSesiones);
-
-        crearTablaObjetivos(db);
     }
 
     private void crearTablaObjetivos(SQLiteDatabase db) {
@@ -73,19 +83,17 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
 
         if (oldVersion < 2) {
-
-            String tablaSesiones = "CREATE TABLE IF NOT EXISTS sesiones_pomodoro (" +
-                    "idSesion INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                    "fecha TEXT NOT NULL, " +
-                    "duracion INTEGER NOT NULL, " +
-                    "tipo TEXT NOT NULL, " +
-                    "estado TEXT NOT NULL)";
-
-            db.execSQL(tablaSesiones);
+            crearTablaSesiones(db);
         }
 
         if (oldVersion < 4) {
             crearTablaObjetivos(db);
+        }
+
+        if (oldVersion < 5) {
+            db.execSQL(
+                    "ALTER TABLE sesiones_pomodoro ADD COLUMN idTarea INTEGER"
+            );
         }
     }
 
@@ -391,6 +399,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public long insertarSesionPomodoro(String fecha, int duracion,
                                        String tipo, String estado) {
 
+        return insertarSesionPomodoro(
+                fecha,
+                duracion,
+                tipo,
+                estado,
+                -1
+        );
+    }
+
+    public long insertarSesionPomodoro(String fecha, int duracion,
+                                       String tipo, String estado,
+                                       int idTarea) {
+
         SQLiteDatabase db = this.getWritableDatabase();
 
         ContentValues valores = new ContentValues();
@@ -398,6 +419,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         valores.put("duracion", duracion);
         valores.put("tipo", tipo);
         valores.put("estado", estado);
+
+        if (idTarea > 0) {
+            valores.put("idTarea", idTarea);
+        } else {
+            valores.putNull("idTarea");
+        }
 
         long resultado = db.insert(
                 "sesiones_pomodoro",
@@ -423,12 +450,21 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         if (cursor.moveToFirst()) {
             do {
+                int idTarea = -1;
+
+                int columnaTarea = cursor.getColumnIndex("idTarea");
+
+                if (columnaTarea != -1 && !cursor.isNull(columnaTarea)) {
+                    idTarea = cursor.getInt(columnaTarea);
+                }
+
                 SesionPomodoro sesion = new SesionPomodoro(
                         cursor.getInt(cursor.getColumnIndexOrThrow("idSesion")),
                         cursor.getString(cursor.getColumnIndexOrThrow("fecha")),
                         cursor.getInt(cursor.getColumnIndexOrThrow("duracion")),
                         cursor.getString(cursor.getColumnIndexOrThrow("tipo")),
-                        cursor.getString(cursor.getColumnIndexOrThrow("estado"))
+                        cursor.getString(cursor.getColumnIndexOrThrow("estado")),
+                        idTarea
                 );
 
                 lista.add(sesion);
@@ -440,6 +476,31 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.close();
 
         return lista;
+    }
+
+    public int obtenerMinutosPorTarea(int idTarea) {
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT COALESCE(SUM(duracion), 0) " +
+                        "FROM sesiones_pomodoro " +
+                        "WHERE idTarea = ? " +
+                        "AND tipo = 'Concentración' " +
+                        "AND estado = 'Completada'",
+                new String[]{String.valueOf(idTarea)}
+        );
+
+        int minutos = 0;
+
+        if (cursor.moveToFirst()) {
+            minutos = cursor.getInt(0);
+        }
+
+        cursor.close();
+        db.close();
+
+        return minutos;
     }
 
     // ==============================

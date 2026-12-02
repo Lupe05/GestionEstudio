@@ -6,14 +6,17 @@ import android.os.CountDownTimer;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.app.AlertDialog;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import pe.udh.gestionestudio.DatabaseHelper;
 import pe.udh.gestionestudio.R;
+import pe.udh.gestionestudio.model.Tarea;
 import pe.udh.gestionestudio.service.ServicioPomodoro;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
 
@@ -31,6 +34,7 @@ public class PomodoroActivity extends AppCompatActivity {
     private CountDownTimer temporizador;
 
     private ServicioPomodoro servicioPomodoro;
+    private DatabaseHelper dbHelper;
 
     private static final long TIEMPO_TRABAJO = 25 * 60 * 1000;
     private static final long DESCANSO_CORTO = 5 * 60 * 1000;
@@ -42,6 +46,9 @@ public class PomodoroActivity extends AppCompatActivity {
 
     private boolean enDescanso = false;
     private boolean descansoLargo = false;
+
+    private int idTareaSeleccionada = -1;
+    private String nombreTareaSeleccionada = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,16 +64,17 @@ public class PomodoroActivity extends AppCompatActivity {
         btnReiniciar = findViewById(R.id.btnReiniciar);
         btnHistorial = findViewById(R.id.btnHistorial);
 
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
+        dbHelper = new DatabaseHelper(this);
         servicioPomodoro = new ServicioPomodoro(dbHelper);
 
         actualizarInterfaz();
 
         btnIniciar.setOnClickListener(v -> iniciarTemporizador());
+
         btnPausar.setOnClickListener(v -> pausarTemporizador());
+
         btnReiniciar.setOnClickListener(v -> reiniciarTemporizador());
 
-        // Abrir el historial de sesiones Pomodoro.
         btnHistorial.setOnClickListener(v -> {
             Intent intent = new Intent(
                     PomodoroActivity.this,
@@ -79,6 +87,12 @@ public class PomodoroActivity extends AppCompatActivity {
     private void iniciarTemporizador() {
 
         if (temporizador != null) {
+            return;
+        }
+
+        // Durante el descanso no es necesario seleccionar una tarea.
+        if (!enDescanso && idTareaSeleccionada == -1) {
+            mostrarSeleccionTarea();
             return;
         }
 
@@ -101,7 +115,8 @@ public class PomodoroActivity extends AppCompatActivity {
                     registrarSesion(
                             25,
                             "Concentración",
-                            "Completada"
+                            "Completada",
+                            idTareaSeleccionada
                     );
 
                     sesionesCompletadas++;
@@ -132,12 +147,17 @@ public class PomodoroActivity extends AppCompatActivity {
                             descansoLargo
                                     ? "Descanso largo"
                                     : "Descanso corto",
-                            "Completada"
+                            "Completada",
+                            -1
                     );
 
                     enDescanso = false;
                     descansoLargo = false;
                     tiempoRestante = TIEMPO_TRABAJO;
+
+                    // La siguiente concentración requiere elegir otra tarea.
+                    idTareaSeleccionada = -1;
+                    nombreTareaSeleccionada = "";
 
                     actualizarInterfaz();
 
@@ -154,7 +174,67 @@ public class PomodoroActivity extends AppCompatActivity {
         actualizarInterfaz();
     }
 
-    private void registrarSesion(int duracion, String tipo, String estado) {
+    private void mostrarSeleccionTarea() {
+
+        ArrayList<Tarea> tareas = dbHelper.obtenerTareas();
+
+        if (tareas == null || tareas.isEmpty()) {
+            Toast.makeText(
+                    this,
+                    "Primero debes registrar una tarea.",
+                    Toast.LENGTH_LONG
+            ).show();
+            return;
+        }
+
+        ArrayList<Tarea> tareasDisponibles = new ArrayList<>();
+        ArrayList<String> nombresTareas = new ArrayList<>();
+
+        for (Tarea tarea : tareas) {
+            if (!"Completada".equalsIgnoreCase(tarea.getEstado())) {
+                tareasDisponibles.add(tarea);
+                nombresTareas.add(tarea.getTitulo());
+            }
+        }
+
+        if (tareasDisponibles.isEmpty()) {
+            Toast.makeText(
+                    this,
+                    "No tienes tareas pendientes para estudiar.",
+                    Toast.LENGTH_LONG
+            ).show();
+            return;
+        }
+
+        String[] opciones = nombresTareas.toArray(new String[0]);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Selecciona la tarea que estudiarás")
+                .setItems(opciones, (dialog, which) -> {
+
+                    Tarea tareaSeleccionada = tareasDisponibles.get(which);
+
+                    idTareaSeleccionada = tareaSeleccionada.getIdTarea();
+                    nombreTareaSeleccionada = tareaSeleccionada.getTitulo();
+
+                    Toast.makeText(
+                            this,
+                            "Tarea seleccionada: " + nombreTareaSeleccionada,
+                            Toast.LENGTH_SHORT
+                    ).show();
+
+                    iniciarTemporizador();
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+    private void registrarSesion(
+            int duracion,
+            String tipo,
+            String estado,
+            int idTarea
+    ) {
 
         String fecha = new SimpleDateFormat(
                 "yyyy-MM-dd HH:mm:ss",
@@ -165,7 +245,8 @@ public class PomodoroActivity extends AppCompatActivity {
                 fecha,
                 duracion,
                 tipo,
-                estado
+                estado,
+                idTarea
         );
 
         if (!guardado) {
@@ -205,6 +286,9 @@ public class PomodoroActivity extends AppCompatActivity {
         enDescanso = false;
         descansoLargo = false;
 
+        idTareaSeleccionada = -1;
+        nombreTareaSeleccionada = "";
+
         actualizarInterfaz();
 
         Toast.makeText(
@@ -236,6 +320,12 @@ public class PomodoroActivity extends AppCompatActivity {
                             : "TIEMPO DE DESCANSO"
             );
 
+        } else if (!nombreTareaSeleccionada.isEmpty()) {
+
+            tvEstado.setText(
+                    "CONCENTRACIÓN: " + nombreTareaSeleccionada
+            );
+
         } else {
 
             tvEstado.setText("TIEMPO DE CONCENTRACIÓN");
@@ -256,6 +346,10 @@ public class PomodoroActivity extends AppCompatActivity {
         if (temporizador != null) {
             temporizador.cancel();
             temporizador = null;
+        }
+
+        if (dbHelper != null) {
+            dbHelper.close();
         }
     }
 }
