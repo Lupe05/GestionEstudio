@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F5F6FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Objetivos semanales"
+            android:textColor="#202A44"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Organiza las horas que deseas dedicar a cada asignatura."
+            android:textColor="#606778"
+            android:textSize="15sp"
+            android:layout_marginBottom="20dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Selecciona una asignatura"
+            android:textColor="#202A44"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <Spinner
+            android:id="@+id/spinnerAsignaturas"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="#5267A8" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Horas por semana"
+            android:textColor="#202A44"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/editHoras"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Ejemplo: 5"
+            android:inputType="numberDecimal"
+            android:padding="12dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="18dp"
+            android:backgroundTint="#5267A8" />
+
+        <Button
+            android:id="@+id/btnGuardarObjetivo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guardar objetivo"
+            android:textAllCaps="false"
+            android:backgroundTint="#4057A8"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnActualizarObjetivo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Actualizar objetivo seleccionado"
+            android:textAllCaps="false"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#287B70"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnEliminarObjetivo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Eliminar objetivo seleccionado"
+            android:textAllCaps="false"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#B84242"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/txtSeleccionado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ningún objetivo seleccionado"
+            android:textColor="#4057A8"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mis objetivos registrados"
+            android:textColor="#202A44"
+            android:textStyle="bold"
+            android:textSize="19sp"
+            android:layout_marginBottom="8dp" />
+
+        <ListView
+            android:id="@+id/listaObjetivos"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:divider="#D9DDE7"
+            android:dividerHeight="1dp"
+            android:choiceMode="singleChoice"
+            android:background="#FFFFFF"
+            android:padding="6dp" />
+
+    </LinearLayout>
+
+</ScrollView>

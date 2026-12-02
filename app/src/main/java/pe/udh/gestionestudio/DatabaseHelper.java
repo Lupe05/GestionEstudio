@@ -9,13 +9,14 @@ import android.content.ContentValues;
 import pe.udh.gestionestudio.model.Asignatura;
 import pe.udh.gestionestudio.model.Tarea;
 import pe.udh.gestionestudio.model.SesionPomodoro;
+import pe.udh.gestionestudio.model.Objetivo;
 
 import java.util.ArrayList;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "GestionEstudio.db";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 4;
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -52,6 +53,20 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "estado TEXT NOT NULL)";
 
         db.execSQL(tablaSesiones);
+
+        crearTablaObjetivos(db);
+    }
+
+    private void crearTablaObjetivos(SQLiteDatabase db) {
+
+        String tablaObjetivos = "CREATE TABLE IF NOT EXISTS objetivos (" +
+                "idObjetivo INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "idAsignatura INTEGER NOT NULL UNIQUE, " +
+                "horasSemanales REAL NOT NULL, " +
+                "fechaCreacion TEXT, " +
+                "FOREIGN KEY(idAsignatura) REFERENCES asignaturas(idAsignatura))";
+
+        db.execSQL(tablaObjetivos);
     }
 
     @Override
@@ -67,6 +82,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     "estado TEXT NOT NULL)";
 
             db.execSQL(tablaSesiones);
+        }
+
+        if (oldVersion < 4) {
+            crearTablaObjetivos(db);
         }
     }
 
@@ -207,10 +226,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cursorTareas.moveToFirst();
 
         int cantidadTareas = cursorTareas.getInt(0);
-
         cursorTareas.close();
 
-        if (cantidadTareas > 0) {
+        Cursor cursorObjetivos = db.rawQuery(
+                "SELECT COUNT(*) FROM objetivos WHERE idAsignatura = ?",
+                new String[]{String.valueOf(id)}
+        );
+
+        cursorObjetivos.moveToFirst();
+
+        int cantidadObjetivos = cursorObjetivos.getInt(0);
+        cursorObjetivos.close();
+
+        if (cantidadTareas > 0 || cantidadObjetivos > 0) {
             db.close();
             return -1;
         }
@@ -412,5 +440,98 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.close();
 
         return lista;
+    }
+
+    // ==============================
+    // CRUD DE OBJETIVOS
+    // ==============================
+
+    public long insertarObjetivo(int idAsignatura,
+                                 double horasSemanales,
+                                 String fechaCreacion) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues valores = new ContentValues();
+        valores.put("idAsignatura", idAsignatura);
+        valores.put("horasSemanales", horasSemanales);
+        valores.put("fechaCreacion", fechaCreacion);
+
+        long resultado = db.insert("objetivos", null, valores);
+
+        db.close();
+
+        return resultado;
+    }
+
+    public ArrayList<Objetivo> obtenerObjetivos() {
+
+        ArrayList<Objetivo> lista = new ArrayList<>();
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT o.idObjetivo, o.idAsignatura, a.nombre, " +
+                        "o.horasSemanales, o.fechaCreacion " +
+                        "FROM objetivos o " +
+                        "INNER JOIN asignaturas a " +
+                        "ON o.idAsignatura = a.idAsignatura " +
+                        "ORDER BY a.nombre COLLATE NOCASE",
+                null
+        );
+
+        if (cursor.moveToFirst()) {
+            do {
+                Objetivo objetivo = new Objetivo(
+                        cursor.getInt(0),
+                        cursor.getInt(1),
+                        cursor.getString(2),
+                        cursor.getDouble(3),
+                        cursor.getString(4)
+                );
+
+                lista.add(objetivo);
+
+            } while (cursor.moveToNext());
+        }
+
+        cursor.close();
+        db.close();
+
+        return lista;
+    }
+
+    public int actualizarObjetivo(int idObjetivo, double horasSemanales) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues valores = new ContentValues();
+        valores.put("horasSemanales", horasSemanales);
+
+        int resultado = db.update(
+                "objetivos",
+                valores,
+                "idObjetivo = ?",
+                new String[]{String.valueOf(idObjetivo)}
+        );
+
+        db.close();
+
+        return resultado;
+    }
+
+    public int eliminarObjetivo(int idObjetivo) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        int resultado = db.delete(
+                "objetivos",
+                "idObjetivo = ?",
+                new String[]{String.valueOf(idObjetivo)}
+        );
+
+        db.close();
+
+        return resultado;
     }
 }
