@@ -7,6 +7,7 @@ import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
 
 import pe.udh.gestionestudio.R;
+import pe.udh.gestionestudio.view.ObjetivosActivity;
 
 public class InicioActivity extends AppCompatActivity {
 
@@ -15,6 +16,7 @@ public class InicioActivity extends AppCompatActivity {
     private Button btnRegistrarTarea;
     private Button btnVerTareas;
     private Button btnPomodoro;
+    private Button btnObjetivos;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,6 +28,7 @@ public class InicioActivity extends AppCompatActivity {
         btnRegistrarTarea = findViewById(R.id.btnRegistrarTarea);
         btnVerTareas = findViewById(R.id.btnVerTareas);
         btnPomodoro = findViewById(R.id.btnPomodoro);
+        btnObjetivos = findViewById(R.id.btnObjetivos);
 
         btnAsignaturas.setOnClickListener(v -> {
             Intent intent = new Intent(
@@ -63,6 +66,14 @@ public class InicioActivity extends AppCompatActivity {
             Intent intent = new Intent(
                     InicioActivity.this,
                     PomodoroActivity.class
+            );
+            startActivity(intent);
+        });
+
+        btnObjetivos.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    InicioActivity.this,
+                    ObjetivosActivity.class
             );
             startActivity(intent);
         });

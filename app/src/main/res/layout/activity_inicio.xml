@@ -51,7 +51,6 @@
             android:layout_marginTop="12dp"
             android:layout_marginBottom="35dp"/>
 
-        <!-- Gestionar asignaturas -->
         <Button
             android:id="@+id/btnAsignaturas"
             android:layout_width="match_parent"
@@ -63,7 +62,6 @@
             android:textColor="@android:color/white"
             android:layout_marginBottom="16dp"/>
 
-        <!-- Ver asignaturas registradas -->
         <Button
             android:id="@+id/btnVerAsignaturas"
             android:layout_width="match_parent"
@@ -75,7 +73,6 @@
             android:textColor="@android:color/white"
             android:layout_marginBottom="16dp"/>
 
-        <!-- Registrar tarea -->
         <Button
             android:id="@+id/btnRegistrarTarea"
             android:layout_width="match_parent"
@@ -87,7 +84,6 @@
             android:textColor="@android:color/white"
             android:layout_marginBottom="16dp"/>
 
-        <!-- Ver tareas registradas -->
         <Button
             android:id="@+id/btnVerTareas"
             android:layout_width="match_parent"
@@ -99,7 +95,6 @@
             android:textColor="@android:color/white"
             android:layout_marginBottom="16dp"/>
 
-        <!-- Temporizador Pomodoro -->
         <Button
             android:id="@+id/btnPomodoro"
             android:layout_width="match_parent"
@@ -108,6 +103,17 @@
             android:textSize="16sp"
             android:textAllCaps="false"
             android:backgroundTint="@color/azul"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btnObjetivos"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Objetivos semanales"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/verde"
             android:textColor="@android:color/white"
             android:layout_marginBottom="25dp"/>
 
