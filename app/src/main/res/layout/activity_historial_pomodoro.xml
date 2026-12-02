@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F6FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Historial Pomodoro"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#202A44"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:id="@+id/tvTotalSesiones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Registros: 0"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#4057A8"
+            android:layout_marginBottom="16dp"/>
+
+        <ListView
+            android:id="@+id/lvHistorialPomodoro"
+            android:layout_width="match_parent"
+            android:layout_height="450dp"
+            android:divider="#D9DDE7"
+            android:dividerHeight="1dp"
+            android:background="#FFFFFF"
+            android:padding="8dp"/>
+
+    </LinearLayout>
+
+</ScrollView>
