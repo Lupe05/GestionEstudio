@@ -19,7 +19,6 @@ public class ServicioTarea {
         this.databaseHelper = databaseHelper;
     }
 
-    // REGISTRAR TAREA
     public long registrarTarea(
             String titulo,
             String descripcion,
@@ -60,7 +59,6 @@ public class ServicioTarea {
         );
     }
 
-    // ACTUALIZAR TAREA
     public int actualizarTarea(
             int id,
             String titulo,
@@ -99,7 +97,6 @@ public class ServicioTarea {
         );
     }
 
-    // ELIMINAR TAREA
     public int eliminarTarea(int id) {
 
         if (id <= 0) {
