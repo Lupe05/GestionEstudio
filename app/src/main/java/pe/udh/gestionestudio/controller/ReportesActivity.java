@@ -92,7 +92,6 @@ public class ReportesActivity extends AppCompatActivity {
         cargarReporte();
     }
 
-    // Crear visualmente la sección de cumplimiento.
     private void agregarSeccionCumplimiento() {
 
         ViewGroup contenedor =
@@ -219,7 +218,6 @@ public class ReportesActivity extends AppCompatActivity {
         ajustarAlturaLista(lvReporteTareas);
     }
 
-    // Mostrar el porcentaje de cumplimiento de cada objetivo.
     private void cargarCumplimientoObjetivos(Date fecha) {
 
         Map<String, String> resultados =
