@@ -17,7 +17,6 @@ public class ServicioAsignatura {
         this.databaseHelper = databaseHelper;
     }
 
-    // REGISTRAR ASIGNATURA
     public long registrarAsignatura(
             String nombre,
             String descripcion,
@@ -49,7 +48,6 @@ public class ServicioAsignatura {
         );
     }
 
-    // ACTUALIZAR ASIGNATURA
     public int actualizarAsignatura(
             int id,
             String nombre,
@@ -74,7 +72,6 @@ public class ServicioAsignatura {
         );
     }
 
-    // ELIMINAR ASIGNATURA
     public int eliminarAsignatura(int id) {
 
         if (id <= 0) {
