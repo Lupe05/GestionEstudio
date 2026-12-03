@@ -49,9 +49,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         crearTablaObjetivos(db);
     }
 
-    // ==============================
-    // CREACIÓN DE TABLAS
-    // ==============================
 
     private void crearTablaSesiones(SQLiteDatabase db) {
 
@@ -97,9 +94,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
-    // ==============================
-    // CRUD DE ASIGNATURAS
-    // ==============================
+
 
     public long insertarAsignatura(String nombre, String descripcion,
                                    String tipo, String fechaCreacion) {
@@ -262,9 +257,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return resultado;
     }
 
-    // ==============================
-    // CRUD DE TAREAS
-    // ==============================
+
 
     public long insertarTarea(String titulo, String descripcion,
                               String asignatura, String fechaLimite,
@@ -392,9 +385,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return resultado;
     }
 
-    // ==============================
-    // HISTORIAL POMODORO
-    // ==============================
+
 
     public long insertarSesionPomodoro(String fecha, int duracion,
                                        String tipo, String estado) {
@@ -503,9 +494,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return minutos;
     }
 
-    // ==============================
-    // CRUD DE OBJETIVOS
-    // ==============================
+
 
     public long insertarObjetivo(int idAsignatura,
                                  double horasSemanales,
