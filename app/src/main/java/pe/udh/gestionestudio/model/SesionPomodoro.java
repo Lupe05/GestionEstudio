@@ -9,13 +9,11 @@ public class SesionPomodoro {
     private String estado;
     private int idTarea;
 
-    // Constructor anterior para mantener compatibilidad.
     public SesionPomodoro(int idSesion, String fecha,
                           int duracion, String tipo, String estado) {
         this(idSesion, fecha, duracion, tipo, estado, -1);
     }
 
-    // Constructor nuevo con tarea asociada.
     public SesionPomodoro(int idSesion, String fecha,
                           int duracion, String tipo, String estado,
                           int idTarea) {
