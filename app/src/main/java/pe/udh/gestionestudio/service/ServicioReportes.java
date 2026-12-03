@@ -25,7 +25,6 @@ public class ServicioReportes {
         this.dbHelper = dbHelper;
     }
 
-    // Obtener el tiempo total de concentración de una semana.
     public int obtenerMinutosSemanales(Date fecha) {
 
         int total = 0;
@@ -62,7 +61,6 @@ public class ServicioReportes {
         return total;
     }
 
-    // Obtener minutos semanales agrupados por asignatura.
     public Map<String, Integer> obtenerMinutosPorAsignatura(Date fecha) {
 
         Map<String, Integer> resultados = new LinkedHashMap<>();
@@ -119,7 +117,6 @@ public class ServicioReportes {
         return resultados;
     }
 
-    // Obtener minutos semanales agrupados por tarea.
     public Map<String, Integer> obtenerMinutosPorTarea(Date fecha) {
 
         Map<String, Integer> resultados = new LinkedHashMap<>();
@@ -172,7 +169,6 @@ public class ServicioReportes {
         return resultados;
     }
 
-    // Obtener el cumplimiento de los objetivos semanales por asignatura.
     public Map<String, String> obtenerCumplimientoObjetivos(Date fecha) {
 
         Map<String, String> resultados = new LinkedHashMap<>();
@@ -224,7 +220,6 @@ public class ServicioReportes {
         return resultados;
     }
 
-    // Calcular el inicio de la semana (lunes a las 00:00).
     private Calendar obtenerInicioSemana(Date fecha) {
 
         Calendar inicio = Calendar.getInstance();
