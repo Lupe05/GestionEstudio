@@ -15,7 +15,6 @@ public class ServicioObjetivo {
         db = new DatabaseHelper(context);
     }
 
-    // Registrar un objetivo semanal
     public long guardarObjetivo(int idAsignatura,
                                 double horasSemanales,
                                 String fechaCreacion) {
@@ -35,12 +34,10 @@ public class ServicioObjetivo {
         );
     }
 
-    // Listar todos los objetivos
     public ArrayList<Objetivo> listarObjetivos() {
         return db.obtenerObjetivos();
     }
 
-    // Actualizar las horas semanales
     public int actualizarObjetivo(int idObjetivo,
                                   double horasSemanales) {
 
@@ -54,7 +51,6 @@ public class ServicioObjetivo {
         );
     }
 
-    // Eliminar un objetivo
     public int eliminarObjetivo(int idObjetivo) {
 
         if (idObjetivo <= 0) {
