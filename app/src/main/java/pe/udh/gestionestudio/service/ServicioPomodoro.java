@@ -13,7 +13,6 @@ public class ServicioPomodoro {
         this.dbHelper = dbHelper;
     }
 
-    // Método anterior: permite registrar sesiones sin tarea asociada.
     public boolean registrarSesion(
             String fecha,
             int duracion,
@@ -23,7 +22,6 @@ public class ServicioPomodoro {
         return registrarSesion(fecha, duracion, tipo, estado, -1);
     }
 
-    // Método nuevo: permite asociar una sesión a una tarea.
     public boolean registrarSesion(
             String fecha,
             int duracion,
